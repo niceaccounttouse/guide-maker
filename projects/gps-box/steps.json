@@ -1,0 +1,56 @@
+{
+  "title": "GPS charging box",
+  "units": "cm",
+  "scene": { "blend": "source/check.blend", "sets": { "routed": 2155, "loose": 1612 }, "center": [0, 0, 4], "lampDistance": 52 },
+  "groups": {
+    "fixed":  { "controllers": ["C_base", "C_socket"] },
+    "routed": { "controllers": ["C_hold1", "C_wallA", "C_plug0", "C_plug1", "C_plug2"], "objects": ["cable0", "cable1", "cable2"], "set": "routed" },
+    "loose":  { "controllers": ["C_plug0", "C_plug1", "C_plug2"], "objects": ["cable0", "cable1", "cable2"], "set": "loose" }
+  },
+  "parts": [
+    {
+      "id": "clip", "name": "Socket clip", "controllers": ["C_cap"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 5.5, "move": [0, 0, 5.5] }],
+      "start": 5.5, "max": 7, "explode": 5.5, "snapAt": 0.45, "touchAt": 0.45,
+      "flex": { "part": "clip", "from": 1.3, "full": 0.55 },
+      "bakeAt": [0, 0.35, 0.9, 1.8, 3.4, 5.5], "sound": "small"
+    },
+    {
+      "id": "top", "name": "Top of the box", "controllers": ["C_cradle"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 7, "move": [0, 0, 7] }],
+      "start": 7, "max": 11, "explode": 8, "snapAt": 0.55, "touchAt": 0.55,
+      "flex": { "part": "base", "from": 1.9, "full": 0.75 },
+      "bakeAt": [0, 0.4, 1.1, 2.3, 4.3, 7], "sound": "big"
+    },
+    {
+      "id": "gps", "name": "GPS", "controllers": ["C_gps2", "C_flap2"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 9, "move": [0, 0, 9] }],
+      "start": 9, "max": 17, "explode": 15, "snapAt": 0.35, "touchAt": 0.35,
+      "bakeAt": [0, 0.5, 1.4, 3, 5.6, 9], "sound": "plug", "stickers": ["White print", "Label ink", "Cloth tape", "Paint pen"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "clip", "part": "clip", "title": "Press the clip on the socket", "text": "Push it straight down until it clicks.",
+      "good": "The socket is level with the wall", "bad": "It is loose or sticks out",
+      "show": "loose", "seconds": 2.2,
+      "camera": { "target": [-1.2, 1.9, 4.1], "distance": 41, "around": 22, "up": 38, "lens": 58 },
+      "arrow": { "at": [-2.63, 4.5, 1.3] }
+    },
+    {
+      "id": "top", "part": "top", "title": "Press the top on", "text": "Push straight down until all 4 arms click: 2 at the back, 1 on each side.",
+      "good": "Lift by the top: it holds", "bad": "One arm does not click",
+      "show": "routed", "seconds": 2.4,
+      "camera": { "target": [-0.4, 1.0, 8.3], "distance": 62, "around": -28, "up": 24, "lens": 52 },
+      "arrow": { "at": [0.8, 4.2, 8.4] }
+    },
+    {
+      "id": "gps", "part": "gps", "title": "Put the GPS in", "text": "Open its rubber flap. USB side down, screen to you. It goes onto the plug.",
+      "good": "It goes onto the plug by itself", "bad": "It misses: take a photo from the front",
+      "show": "routed", "seconds": 2.4,
+      "camera": { "target": [-0.4, 0.5, 9.4], "distance": 64, "around": -16, "up": 19, "lens": 54 },
+      "arrow": { "at": [0, 0, 8.9] }
+    }
+  ],
+  "try": { "show": "routed", "camera": { "target": [-0.4, 0, 10.8], "distance": 74, "around": -24, "up": 20, "lens": 50 } }
+}

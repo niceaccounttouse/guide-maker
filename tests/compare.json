@@ -1,0 +1,7 @@
+{ "views": [
+  { "name": "1_clip_open", "set": "loose", "parts": { "clip": 5.5 }, "camera": { "target": [-2.6, 2.7, 2.2], "distance": 25, "around": 22, "up": 38, "lens": 58 } },
+  { "name": "2_clip_on", "set": "loose", "parts": { "clip": 0 }, "camera": { "target": [-2.6, 2.7, 1.6], "distance": 23, "around": 20, "up": 41, "lens": 58 } },
+  { "name": "3_top_half", "set": "routed", "parts": { "clip": 0, "top": 3.3 }, "camera": { "target": [-0.6, 3.0, 5.0], "distance": 40, "around": -28, "up": 24, "lens": 52 } },
+  { "name": "4_gps_half", "set": "routed", "parts": { "clip": 0, "top": 0, "gps": 7.3 }, "camera": { "target": [-0.8, 2.0, 7.0], "distance": 42, "around": -14, "up": 20, "lens": 54 } },
+  { "name": "5_finished", "set": "routed", "parts": { "clip": 0, "top": 0, "gps": 0 }, "camera": { "target": [-0.4, 0.5, 4.0], "distance": 40, "around": -30, "up": 26, "lens": 50 } }
+] }

@@ -1,0 +1,129 @@
+{
+ "views": [
+  {
+   "name": "v1_clip_waits",
+   "t": 1.2,
+   "set": "loose",
+   "parts": {
+    "clip": 5.5
+   },
+   "camera": {
+    "target": [
+     -1.2,
+     1.9,
+     4.1
+    ],
+    "distance": 41.70134670487106,
+    "around": 20.00429799426934,
+    "up": 38,
+    "lens": 58
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v2_clip_moves",
+   "t": 2.35,
+   "set": "loose",
+   "parts": {
+    "clip": 2.086046036306346
+   },
+   "camera": {
+    "target": [
+     -1.2,
+     1.9,
+     4.1
+    ],
+    "distance": 41.194720630372494,
+    "around": 21.445916905444125,
+    "up": 38,
+    "lens": 58
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v3_clip_home",
+   "t": 4.6,
+   "set": "loose",
+   "parts": {
+    "clip": 0
+   },
+   "camera": {
+    "target": [
+     -1.2,
+     1.9,
+     4.1
+    ],
+    "distance": 40.20349570200573,
+    "around": 24.266475644699142,
+    "up": 38,
+    "lens": 58
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v4_top_moves",
+   "t": 8.1,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 2.1031720095830684
+   },
+   "camera": {
+    "target": [
+     -0.4,
+     1,
+     8.3
+    ],
+    "distance": 62.22600558659218,
+    "around": -27.574720670391063,
+    "up": 24,
+    "lens": 52
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v5_gps_moves",
+   "t": 13.75,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 0,
+    "gps": 3.321928378929452
+   },
+   "camera": {
+    "target": [
+     -0.4,
+     0.5,
+     9.4
+    ],
+    "distance": 64.28558659217877,
+    "around": -16.52060055865922,
+    "up": 19,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v6_end",
+   "t": 20.5,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 0,
+    "gps": 0
+   },
+   "camera": {
+    "target": [
+     -0.6,
+     0.5,
+     5
+    ],
+    "distance": 52,
+    "around": -20.01333333333333,
+    "up": 20,
+    "lens": 50
+   },
+   "side": 0.24
+  }
+ ]
+}

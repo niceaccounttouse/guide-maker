@@ -1,0 +1,59 @@
+<!doctype html><html lang="en">
+<!--
+guide-maker, MIT License, (c) 2026 guide-maker contributors.
+The MP4 writer inside is mediabunny 1.66.8 by Vanilagy, not changed, under the Mozilla Public License 2.0.
+Its source code: https://github.com/Vanilagy/mediabunny   License: https://www.mozilla.org/MPL/2.0/
+Contains three.js:
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Room picture: Poly Haven, CC0.
+--><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#1b1c1e"><title>__TITLE__</title><style>
+:root{--ink:#f6f4f1;--dim:#c9c5bf;--glass:rgba(24,25,27,.78);--line:rgba(255,255,255,.14);--orange:#ff7a2e;--green:#37a866;--red:#d9463f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#1b1c1e;color:var(--ink);font:16px/1.4 "Segoe UI",Roboto,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}[hidden]{display:none!important}
+button{font:600 16px/1 inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid transparent;border-radius:10px;min-height:48px;padding:0 18px;cursor:pointer}button:hover{background:rgba(255,255,255,.18)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.main,button[aria-pressed=true]{background:var(--orange);color:#1d1208}
+.bar{position:fixed;display:flex;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:6px}
+#modes{top:max(14px,env(safe-area-inset-top));left:14px}#snd{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:62px;height:62px;padding:0;background:var(--glass);border:1px solid var(--line);border-radius:15px;color:var(--ink)}#snd svg{width:24px;height:24px;vertical-align:middle}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+#tools{bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}#cutrow{position:fixed;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 28px));background:var(--glass);border:1px solid var(--line);border-radius:15px;padding:10px 16px;display:flex;gap:12px;align-items:center;white-space:nowrap}#cut{flex:1;height:32px;accent-color:var(--orange);min-width:0}
+#card{position:fixed;left:14px;bottom:max(18px,env(safe-area-inset-bottom));width:min(480px,calc(100% - 28px));background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px}#card.ok{border-color:var(--green)}
+#num{color:var(--orange);font-weight:600}#title{font-size:27px;line-height:1.15;margin:2px 0 6px;font-weight:600;text-wrap:balance}#text{margin:0 0 14px;color:var(--dim);font-size:17px}
+#signs{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}#signs li{display:flex;gap:10px;align-items:center}#signs svg{flex:none;width:26px;height:26px}#btns{display:flex;gap:8px}#btns .grow{flex:1}
+body[data-mode=try] #card,body[data-mode=build] #tools,body:not([data-mode]) .bar{display:none}
+#say{position:fixed;top:92px;left:50%;transform:translate(-50%,-8px);background:var(--ink);color:#1b1c1e;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.18s;pointer-events:none;max-width:calc(100% - 28px)}#say.on{opacity:1;transform:translate(-50%,0)}
+#film{position:fixed;top:92px;left:14px;width:min(420px,calc(100% - 28px));background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px 20px;z-index:3}#film h2{margin:0;font-size:21px}#film p{margin:4px 0 14px;color:var(--dim)}#filmgo,#filmrun{display:flex;gap:8px;align-items:center}#filmrun i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}#filmbar{display:block;height:100%;width:0;background:var(--orange)}.filming #card,.filming .bar,.filming #snd,.filming #cutrow{visibility:hidden}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#1b1c1e;transition:opacity .4s}#load.off{opacity:0;pointer-events:none}#load div{width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#bar{display:block;height:100%;width:0;background:var(--orange)}
+@media(max-width:560px){#modes button{font-size:14px}#modes button{padding:0 13px}#tools button{padding:0 11px;font-size:15px}#card{padding:14px 16px}#title{font-size:22px}#text{font-size:16px;margin-bottom:10px}#signs{gap:5px;margin-bottom:12px;font-size:15px}#signs svg{width:22px;height:22px}#btns button{padding:0 12px}}
+@media(max-height:480px){#signs{display:none}#card{width:340px;padding:12px 14px}#title{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#say,#load{transition:none}}
+</style></head><body>
+<canvas id="view" aria-label="3D model. Drag to turn. Drag a part to move it."></canvas>
+<div id="modes" class="bar"><button id="mTry">Try it</button><button id="mBuild">How to build</button><button id="mFilm">Make video</button></div>
+<section id="film" hidden aria-live="polite"><h2>Make video</h2><p id="filmmsg"></p><div id="filmgo"><button id="filmFast">Fast</button><button id="filmBest" class="main">Best quality</button><button id="filmX">Close</button></div><div id="filmrun" hidden><i><b id="filmbar"></b></i><button id="filmStop">Stop</button></div></section>
+<button id="snd" aria-pressed="true" aria-label="Sound" title="Sound is on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div id="say" role="status"></div>
+<div id="cutrow" hidden><label for="cut">Cut depth</label><input id="cut" type="range" min="-7" max="7" step="0.02" value="0"></div>
+<div id="tools" class="bar"><button id="bReset">Reset</button><button id="bExplode">Explode</button><button id="bClose">Put together</button><button id="bCut" aria-pressed="false">See inside</button></div>
+<section id="card" aria-live="polite"><div id="num"></div><h1 id="title"></h1><p id="text"></p><ul id="signs"><li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#37a866"/><path d="M7.500 13.500l4 4 7.500-8.500" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="good"></span></li><li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#d9463f"/><path d="M8.500 8.500l9 9M17.500 8.500l-9 9" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></svg><span id="bad"></span></li></ul><div id="btns"><button id="back" aria-label="Step back">Back</button><button id="play" class="grow">Show me</button><button id="next" class="grow">Next step</button></div></section>
+<div id="load"><p>Loading the guide</p><div><i id="bar"></i></div></div>
+<script type="application/json" id="steps">__STEPS__</script><script type="application/json" id="assets">__ASSETS__</script><script>__CODE__</script></body></html>

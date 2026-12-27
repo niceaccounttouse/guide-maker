@@ -1,0 +1,249 @@
+{
+ "fps": 30,
+ "frames": 3042,
+ "shots": [
+  {
+   "name": "parts",
+   "start": 1,
+   "frames": 240,
+   "cap": [
+    "WHAT YOU HAVE",
+    "Left: check at home. Right: take to work. Colors are only for the video, yours are gray.",
+    "",
+    "",
+    ""
+   ],
+   "clicks": []
+  },
+  {
+   "name": "click",
+   "start": 241,
+   "frames": 210,
+   "cap": [
+    "CLICK TEST: LID B",
+    "Slide lid B in from the open side, until both sides click.",
+    "HOME 1",
+    "You hear or feel a click",
+    "It slides in with no click"
+   ],
+   "clicks": [
+    329.92
+   ]
+  },
+  {
+   "name": "shake",
+   "start": 451,
+   "frames": 174,
+   "cap": [
+    "OPEN SIDE DOWN AND SHAKE",
+    "Then do the same with lid A (soft) and lid C (strong). Which one is best? Do not force C.",
+    "HOME 1",
+    "The lid stays in",
+    "The lid falls out"
+   ],
+   "clicks": []
+  },
+  {
+   "name": "hold",
+   "start": 625,
+   "frames": 198,
+   "cap": [
+    "BIG CABLE HOLDER",
+    "Lay a home cable plug flat in it. Posts of the wall point to the cable. Push it down until tight.",
+    "HOME 2",
+    "The wall locks on the teeth",
+    "The plug is too big for the wall"
+   ],
+   "clicks": [
+    682.0,
+    691.6,
+    701.2,
+    710.8,
+    720.4,
+    730.0,
+    730.0
+   ]
+  },
+  {
+   "name": "pull",
+   "start": 823,
+   "frames": 192,
+   "cap": [
+    "PULL, THEN OPEN",
+    "Pull the cable gently. To open: squeeze the two posts together and lift the wall.",
+    "HOME 2",
+    "The plug does not slide out",
+    "It slips: try the wall with 2 dots"
+   ],
+   "clicks": []
+  },
+  {
+   "name": "size",
+   "start": 1015,
+   "frames": 192,
+   "cap": [
+    "MEASURE THE GPS CABLE PLUG",
+    "Any ruler is fine. Measure the black plastic part, not the metal tip: how wide, and how thick on its side.",
+    "WORK 1",
+    "",
+    ""
+   ],
+   "clicks": []
+  },
+  {
+   "name": "gpsplug",
+   "start": 1207,
+   "frames": 210,
+   "cap": [
+    "HOLDER ON ONE SMALL PLUG",
+    "Thin plug: 1 dot. Medium: 2 dots. Thick: 3 dots. The posts of the wall point to the cable.",
+    "WORK 2",
+    "Pull gently: it stays",
+    "It slips or will not close"
+   ],
+   "clicks": [
+    1264.0,
+    1274.2,
+    1284.4,
+    1289.5
+   ]
+  },
+  {
+   "name": "socket",
+   "start": 1417,
+   "frames": 198,
+   "cap": [
+    "BIG SOCKET INTO THE BACK",
+    "Push the 3 small plugs through the hole first. Then press the old socket clip on top.",
+    "WORK 3",
+    "The socket is level with the wall",
+    "It is loose or sticks out"
+   ],
+   "clicks": [
+    1496.5,
+    1564.6
+   ]
+  },
+  {
+   "name": "inbase",
+   "start": 1615,
+   "frames": 180,
+   "cap": [
+    "HOLDER INTO THE BOTTOM",
+    "Plug tip up, posts of the wall down. Drop it in its place.",
+    "WORK 4",
+    "It wobbles a little. That is right",
+    "It is stuck or falls over"
+   ],
+   "clicks": [
+    1691.5
+   ]
+  },
+  {
+   "name": "topon",
+   "start": 1795,
+   "frames": 168,
+   "cap": [
+    "PRESS THE TOP ON",
+    "Push straight down until all 4 arms click: 2 at the back, 1 on each side.",
+    "WORK 5",
+    "Lift by the top: it holds",
+    "One arm does not click"
+   ],
+   "clicks": [
+    1873.42,
+    1874.92,
+    1876.72
+   ]
+  },
+  {
+   "name": "gpsin",
+   "start": 1963,
+   "frames": 198,
+   "cap": [
+    "PUT THE GPS IN",
+    "Open its rubber flap. USB side down, screen to you. Do it 5 times without looking at the plug.",
+    "WORK 6",
+    "It goes onto the plug by itself",
+    "It misses: photo from the front"
+   ],
+   "clicks": [
+    2040.28,
+    2131.96
+   ]
+  },
+  {
+   "name": "charger",
+   "start": 2161,
+   "frames": 102,
+   "cap": [
+    "CONNECT A CHARGER",
+    "Plug a USB-C charger into the back.",
+    "WORK 7",
+    "",
+    ""
+   ],
+   "clicks": [
+    2220.28
+   ]
+  },
+  {
+   "name": "light",
+   "start": 2263,
+   "frames": 120,
+   "cap": [
+    "DOES IT CHARGE?",
+    "Look at the PWR light. Take a photo of it for me.",
+    "WORK 7",
+    "The PWR light comes on",
+    "No light"
+   ],
+   "clicks": []
+  },
+  {
+   "name": "lid",
+   "start": 2383,
+   "frames": 198,
+   "cap": [
+    "LID AND HINGE PIN",
+    "Use the lid and the pin from your first test print. Push the pin in, then open and close.",
+    "WORK 8",
+    "It opens and closes freely",
+    "It touches something: photo"
+   ],
+   "clicks": [
+    2437.0,
+    2489.44
+   ]
+  },
+  {
+   "name": "three",
+   "start": 2581,
+   "frames": 192,
+   "cap": [
+    "ALL 3 TOGETHER",
+    "Connect the two loose plugs to the other GPS units.",
+    "WORK 9",
+    "All 3 lights come on",
+    "One stays dark: which one?"
+   ],
+   "clicks": [
+    2635.12,
+    2677.12
+   ]
+  },
+  {
+   "name": "end",
+   "start": 2773,
+   "frames": 270,
+   "cap": [
+    "SEND ME THIS",
+    "end",
+    "",
+    "",
+    ""
+   ],
+   "clicks": []
+  }
+ ]
+}

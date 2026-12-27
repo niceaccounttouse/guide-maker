@@ -1,0 +1,174 @@
+{
+ "views": [
+  {
+   "name": "h0",
+   "t": 9.239777777777778,
+   "set": "loose",
+   "parts": {
+    "board": 4.842512740579364
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     4.2
+    ],
+    "distance": 50.570569563662374,
+    "around": 18.668671018121124,
+    "up": 34,
+    "lens": 56
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h1",
+   "t": 20.439999999999998,
+   "set": "loose",
+   "parts": {
+    "board": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     4.2
+    ],
+    "distance": 49.443937768240346,
+    "around": 21.29747854077253,
+    "up": 34,
+    "lens": 56
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h2",
+   "t": 39.2358,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 4.770153052034451
+   },
+   "camera": {
+    "target": [
+     0,
+     -2.5,
+     3
+    ],
+    "distance": 54.60244020288307,
+    "around": 35.3015683395622,
+    "up": 22,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h3",
+   "t": 50.408,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     -2.5,
+     3
+    ],
+    "distance": 53.39455419113721,
+    "around": 32.69193806727176,
+    "up": 22,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h4",
+   "t": 69.2038,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 0,
+    "dome": 5.451603488039373
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     7.4
+    ],
+    "distance": 62.6916906033102,
+    "around": -21.3015683395622,
+    "up": 20,
+    "lens": 52
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h5",
+   "t": 80.376,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 0,
+    "dome": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     7.4
+    ],
+    "distance": 61.304858515750134,
+    "around": -18.691938067271757,
+    "up": 20,
+    "lens": 52
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h6",
+   "t": 100.68,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 0,
+    "dome": 0
+   },
+   "camera": {
+    "target": [
+     -0.6,
+     0.5,
+     5
+    ],
+    "distance": 52,
+    "around": 16.77777777777778,
+    "up": 20,
+    "lens": 50
+   },
+   "side": 0.24
+  },
+  {
+   "name": "h7",
+   "t": 114.12,
+   "set": "routed",
+   "parts": {
+    "board": 0,
+    "cell": 0,
+    "dome": 0
+   },
+   "camera": {
+    "target": [
+     -0.6,
+     0.5,
+     5
+    ],
+    "distance": 52,
+    "around": 39.888888888888886,
+    "up": 20,
+    "lens": 50
+   },
+   "side": 0.24
+  }
+ ]
+}

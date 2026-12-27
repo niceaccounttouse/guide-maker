@@ -1,0 +1,33 @@
+{
+  "title": "Night light",
+  "units": "cm",
+  "scene": { "blend": "source/scene.blend", "sets": { "routed": 1, "loose": 1 }, "center": [0, 0, 4], "lampDistance": 52 },
+  "groups": {
+    "fixed":  { "controllers": ["C_base"] },
+    "routed": { "controllers": ["C_wire"], "set": "routed" },
+    "loose":  { "controllers": ["C_wire"], "set": "loose" }
+  },
+  "parts": [
+    { "id": "board", "name": "Circuit board", "controllers": ["C_board"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 6, "move": [0, 0, 6] }],
+      "start": 6, "max": 9, "explode": 6, "snapAt": 0.4, "touchAt": 0.4, "bakeAt": [0, 0.4, 1, 2, 3.7, 6], "sound": "small" },
+    { "id": "cell", "name": "Battery", "controllers": ["C_cell"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 7, "move": [0, -7, 0] }],
+      "start": 7, "max": 10, "explode": 7, "snapAt": 0.4, "touchAt": 0.4, "bakeAt": [0, 0.4, 1.1, 2.3, 4.3, 7], "sound": "plug" },
+    { "id": "dome", "name": "Dome", "controllers": ["C_dome"],
+      "path": [{ "at": 0, "move": [0, 0, 0] }, { "at": 8, "move": [0, 0, 8] }],
+      "start": 8, "max": 12, "explode": 10, "snapAt": 0.4, "touchAt": 0.4, "bakeAt": [0, 0.4, 1.2, 2.6, 5, 8], "sound": "big" }
+  ],
+  "steps": [
+    { "id": "board", "part": "board", "title": "Put the board in", "text": "Lower it onto the 3 posts, light on top.",
+      "good": "It lies flat on all 3 posts", "bad": "It rocks", "show": "loose", "seconds": 2.2,
+      "camera": { "target": [0, 0, 4.2], "distance": 50, "around": 20, "up": 34, "lens": 56 }, "arrow": { "at": [0, 0, 3.4] } },
+    { "id": "cell", "part": "cell", "title": "Slide the battery in", "text": "Gold tip first, through the round door.",
+      "good": "The end is level with the wall", "bad": "It sticks out", "show": "routed", "seconds": 2.4,
+      "camera": { "target": [0, -2.5, 3], "distance": 54, "around": 34, "up": 22, "lens": 54 }, "arrow": { "at": [0, -3.2, 2.2] } },
+    { "id": "dome", "part": "dome", "title": "Press the dome on", "text": "Push straight down until it clicks.",
+      "good": "No gap all around", "bad": "One side is higher", "show": "routed", "seconds": 2.4,
+      "camera": { "target": [0, 0, 7.4], "distance": 62, "around": -20, "up": 20, "lens": 52 }, "arrow": { "at": [0, 0, 9] } }
+  ],
+  "try": { "show": "routed", "camera": { "target": [0, 0, 8.5], "distance": 72, "around": 24, "up": 20, "lens": 50 } }
+}

@@ -1,0 +1,14 @@
+node_modules/
+build/*
+!build/gps-box/
+!build/night-light/
+build/*/*
+!build/*/bake.blend
+!build/*/geo.json
+!build/*/far.json
+!build/*/collide.json
+dist/*
+!dist/*.html
+*.blend1
+__pycache__/
+projects/gps-box/source/finish.py

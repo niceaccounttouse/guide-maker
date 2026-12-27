@@ -1,0 +1,12 @@
+// Makes the video with Blender's exact look: Blender draws a few key pictures, the engine makes all the others from them.
+// node exact.mjs [project] [seconds, 0 = normal] [out.mp4] [every, seconds between keys] [Blender samples] [mixed pictures]
+import fs from 'fs';import {spawnSync} from 'child_process';import {blender} from './find.mjs'
+const [prj='gps-box',sec,out,every,spp,n]=process.argv.slice(2),o={seconds:+sec||undefined,every:+every||Math.max(1,(+sec||0)/30),move:+(process.env.MOVE||1)},BL=blender(),dir=`build/${prj}/keys`
+process.env.PRJ=prj;const{open}=await import('./tests/lib.mjs')
+const t0=Date.now(),S=()=>((Date.now()-t0)/1000).toFixed(1)+' s';if(!process.env.KEEP)fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
+const{b,p,err}=await open();const V=await p.evaluate(o=>guide.keys(o.seconds,o.every,o.move),o);fs.writeFileSync(`${dir}/keys.json`,JSON.stringify({views:V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`))}));console.log(V.length,'key pictures for Blender')
+const r=spawnSync(BL,['-b',`build/${prj}/bake.blend`,'-P','blender/reference.py','--',`projects/${prj}`,`${dir}/keys.json`,dir,String(+spp||64),'gpu','100'],{encoding:'utf8',maxBuffer:1e9});const miss=V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`));if(miss.length){console.log((r.stdout+r.stderr).slice(-1500));process.exit(1)}const tb=(Date.now()-t0)/1000;console.log('Blender done',S())
+if(out!=='none'){await p.exposeFunction('keyPng',k=>fs.readFileSync(`${dir}/${k}.png`).toString('base64'));const dl=p.waitForEvent('download',{timeout:0});dl.catch(()=>{});await p.exposeFunction('prog',(k,s)=>process.stdout.write(`\r${(k*100).toFixed(0)}%  `))
+ const q=await p.evaluate(async o=>{const load=async k=>createImageBitmap(await(await fetch('data:image/png;base64,'+await keyPng(k))).blob(),{imageOrientation:'flipY',colorSpaceConversion:'none',premultiplyAlpha:'none'});const r=await guide.makeVideo({seconds:o.seconds,n:o.n,w:1920,h:1080,fps:30,exact:{load,every:o.every,move:o.move},onProgress:prog});const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download='v.mp4';a.click();return{...r,blob:r.blob.size}},{...o,n:+n||24})
+ await(await dl).saveAs(out||`dist/${prj}-exact.mp4`);console.log(`\n${q.length.toFixed(1)} s of video, ${q.pictures} pictures. Blender keys ${tb.toFixed(0)} s + engine ${q.seconds.toFixed(0)} s = ${S()} in total, ${(q.blob/1e6).toFixed(1)} MB`)}
+console.log(err.slice(0,5).join('\n'));await b.close()

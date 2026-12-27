@@ -1,0 +1,6 @@
+// real pictures per second while the view turns and a part is dragged, plus the raw time of one picture
+import {open} from './lib.mjs'
+const run=async(name,o,slow)=>{const{b,c,p,load}=await open(o);const d=await c.newCDPSession(p);if(slow)await d.send('Emulation.setCPUThrottlingRate',{rate:slow});await p.evaluate(()=>guide.setMode('build'));await p.waitForTimeout(600)
+  const f=await p.evaluate(()=>new Promise(ok=>{const t=[];let n=0;const go=x=>{t.push(x);guide.cs.around+=.6;guide.setMode;document.querySelector('#view').dispatchEvent(new WheelEvent('wheel',{deltaY:n%2?3:-3}));guide.slide(0,3+2*Math.sin(n/9));if(++n<300)requestAnimationFrame(go);else ok(t)};requestAnimationFrame(go)}));const g=f.slice(1).map((x,i)=>x-f[i]).sort((a,b)=>a-b)
+  console.log(name.padEnd(34),'load',load,'ms | pictures per second',(1000/(g.reduce((a,b)=>a+b)/g.length)).toFixed(0),'| slowest 1%',g[Math.floor(g.length*.99)].toFixed(1),'ms | one picture',(await p.evaluate(()=>guide.bench(80))).toFixed(1),'ms | sharpness',await p.evaluate(()=>guide.pr));await b.close()}
+await run('PC 1920x1080',{viewport:{width:1920,height:1080}});await run('PC 2560x1440',{viewport:{width:2560,height:1440}});await run('phone size, processor 6x slower',{viewport:{width:390,height:844},deviceScaleFactor:2.75,isMobile:true,hasTouch:true,screen:{width:390,height:844}},6)
