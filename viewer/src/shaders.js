@@ -60,8 +60,8 @@ float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `
 export const partV=/* glsl */`
-in vec2 luv; in vec3 flex; uniform float uFlex; uniform mat4 uObj; out vec2 vUv; out vec3 vP,vN,vO;
-void main(){ vec3 p=position+flex*uFlex; vUv=luv; vO=(uObj*vec4(position,1.)).xyz; vN=normal; vec4 w=modelMatrix*vec4(p,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
+in vec2 luv; in vec3 flex; uniform float uFlex; uniform mat4 uObj; out vec2 vUv; out vec3 vP,vN,vO,vX;
+void main(){ vX=flex; vec3 p=position+flex*uFlex; vUv=luv; vO=(uObj*vec4(position,1.)).xyz; vN=normal; vec4 w=modelMatrix*vec4(p,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
 export const partF=c=>c+/* glsl */`
 
 uniform sampler2D uNrm; uniform mat4 uObj; uniform vec3 uCol,uGlowC; uniform float uRo,uMetal,uCoat,uPrinted,uGlow,uCut,uCutAt; in vec2 vUv; in vec3 vP,vN,vO; out vec4 o;
@@ -79,7 +79,7 @@ void main(){
   }
   vec3 E=lightAt(uLight,vUv,uOwn),c=shade(vP,Ng,N,V,col,ro,uMetal,uCoat,E,1.);
   float f=pow(1.-clamp(dot(Ng,V),0.,1.),2.); c=c*(1.+.28*uGlow)+uGlowC*uGlow*(.012+.55*f*f); o=vec4(c,z); }`
-export const flatV=/* glsl */`in vec2 luv; in vec3 tint; out vec2 vUv; out vec3 vP,vN,vC; void main(){ vUv=luv; vN=normal; vC=tint; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
+export const flatV=/* glsl */`in vec2 luv; in vec3 tint; out vec2 vUv; out vec3 vP,vN,vC,vX; void main(){ vX=vec3(0); vUv=luv; vN=normal; vC=tint; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
 export const tableF=c=>c+/* glsl */`
 uniform float uTs; uniform sampler2D uWn,uWnN,uWf,uWfN,uFar; uniform sampler2DArray uTab; uniform float uCut; uniform vec4 uNear,uWood,uAll; in vec2 vUv; in vec3 vP,vN,vC; out vec4 o;
 float inside(vec2 p,vec4 r,float e){vec2 a=(p-r.xy)/e,b=(r.zw-p)/e;return clamp(min(min(a.x,a.y),min(b.x,b.y)),0.,1.);}
@@ -90,23 +90,30 @@ void main(){ vec2 p=vP.xy,a=(p-uAll.xy)/(uAll.zw-uAll.xy),w=(p-uWood.xy)/(uWood.
 export const farF=c=>c.replace('h=seen(S,d,w);','')+/* glsl */`uniform sampler2D uMap; in vec2 vUv; in vec3 vP,vN,vC; out vec4 o; void main(){ traceOn=false; vec3 e=texture(uMap,vUv).rgb; vec3 V=normalize(uEye-vP); o=vec4(shade(vP,normalize(vN),normalize(vN),V,vC,.6,0.,0.,e*e*uRange,1.),dot(vP-uEye,uFwd)); }`
 export const skyV=/* glsl */`out vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*viewMatrix*vec4(cameraPosition+position*900.,1.); gl_Position=p.xyww; }`
 export const skyF=/* glsl */`precision highp float; uniform sampler2D uMap; in vec3 vD; out vec4 o; void main(){ vec3 d=normalize(vD); vec3 c=texture(uMap,vec2(.5+atan(d.x,d.y)/6.2831853,.5+asin(clamp(d.z,-1.,1.))/3.14159265)).rgb; o=vec4(c*c*6.,400.); }`
+// the room picture behind everything: a place 400 cm away in the same direction, so it can carry Blender's look too
+export const skyFixV=/* glsl */`uniform vec3 uFwdF; out vec3 vD,vX; void main(){ vX=vec3(0); vD=position; vec4 p=projectionMatrix*viewMatrix*vec4(cameraPosition+position*900.,1.); gl_Position=p.xyww; }`
 export const arrowV=/* glsl */`out vec3 vN,vP; void main(){ vN=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
 export const arrowF=c=>c+/* glsl */`in vec3 vN,vP; uniform float uA; out vec4 o; void main(){ vec3 N=normalize(vN); o=vec4(vec3(.75,.01,.01)*irr(N)*.95+vec3(.35,.0035,.002)+env(reflect(normalize(vP-uEye),N),.6)*.04,dot(vP-uEye,uFwd)); }`
 export const quadV=/* glsl */`out vec2 q; void main(){ q=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`
 // Blender's exact look, carried from two key pictures onto every surface in between.
 // vP is where a spot is now, D0/D1 bring it to where it was in the key picture, M0/M1 find it in that picture
 export const difF=/* glsl */`precision highp float; uniform sampler2D cyc,live,z; in vec2 q; out vec4 o; void main(){ o=vec4(texture(cyc,q).rgb-texture(live,q).rgb,texture(z,q).a); }`
-export const fixF=/* glsl */`precision highp float; uniform sampler2D C0,C1,T0,T1; uniform mat4 M0,M1; uniform vec3 E0,E1,F0,F1,D0,D1,G0,G1; uniform float w,uZf; uniform mat4 Mc; uniform vec2 uRes; in vec3 vP; out vec4 o;
+const FIX=/* glsl */`precision highp float; uniform sampler2D C0,C1,T0,T1; uniform mat4 M0,M1; uniform vec3 E0,E1,F0,F1,D0,D1,G0,G1; uniform float w,uZf; uniform mat4 Mc; uniform vec2 uRes; uniform float X0,X1; FIXIN out vec4 o; vec3 q0,q1;
 // the key pictures are already smooth: read them as seen through the middle of the pixel and of the lens
 vec2 of; void mid(){ vec4 c=Mc*vec4(vP,1.); of=c.xy/c.w*.5+.5-gl_FragCoord.xy/uRes; }
-vec4 one(sampler2D C,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); vec2 q=c.xy/c.w*.5+.5-of; vec2 e=min(q,1.-q); vec4 t=texture(C,q); float z=dot(p-E,F); return vec4(t.rgb,smoothstep(-.001,.012,min(e.x,e.y))*max(1.-smoothstep(1.,3.,abs(t.a-z)/(.11+.02*max(0.,abs(z-uZf)-6.))),.004)); }
+// hidden in the key picture (deep in a narrow gap)? Then borrow from the closest pixels that show something at the same depth
+vec4 one(sampler2D C,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); vec2 q=c.xy/c.w*.5+.5-of; vec2 e=min(q,1.-q); vec4 t=textureLod(C,q,0.); float z=dot(p-E,F),tol=.11+.02*max(0.,abs(z-uZf)-6.),in_=smoothstep(-.001,.012,min(e.x,e.y)),k=1.-smoothstep(1.,3.,abs(t.a-z)/tol); if(k>.5) return vec4(t.rgb,in_*k);
+  float oc=smoothstep(2.,4.,(z-t.a)/tol); if(oc<=0.) return vec4(t.rgb,in_*max(k,.004)); // not hidden: this is a smooth edge, and it needs its own mix
+  vec4 s=vec4(0); float near=t.a; for(int i=0;i<16;i++){ float r=1.5+float(i)*.45,a=float(i)*2.39996; vec4 x=textureLod(C,q+vec2(cos(a),sin(a))*r/uRes,0.); if(r<3.6) near=min(near,x.a); s+=vec4(x.rgb,1.)*(1.-smoothstep(1.,2.,abs(x.a-z)/tol))/(r*r); }
+  oc*=1.-smoothstep(.5,1.5,(t.a-near)/tol); return vec4(mix(t.rgb,s.rgb/max(s.a,1e-4),oc*smoothstep(0.,.02,s.a)),in_*max(k,.004)); }
 // Blender's own colour at a place, and how sure we are that this surface is there
 vec4 see(sampler2D C,sampler2D T,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); return vec4(texture(T,c.xy/c.w*.5+.5-of).rgb,one(C,M,E,F,p).a); }
-void main(){ mid(); vec4 a=one(C0,M0,E0,F0,vP+D0),b=one(C1,M1,E1,F1,vP+D1); float x=a.a*(1.-w),y=b.a*w,s=x+y; o=vec4((a.rgb*x+b.rgb*y)/max(s,1e-4)*smoothstep(0.,.003,s),0.);
+void main(){ PLACE mid(); q0=vP+D0+vX*X0; q1=vP+D1+vX*X1; vec4 a=one(C0,M0,E0,F0,q0),b=one(C1,M1,E1,F1,q1); float x=a.a*(1.-w),y=b.a*w,s=x+y; o=vec4((a.rgb*x+b.rgb*y)/max(s,1e-4)*smoothstep(0.,.003,s),0.);
   // a part slides: light that stays in place (a shadow at a hole) must not travel with it. Both key pictures show the same colour here? Then take that colour
   if(any(notEqual(G0,D0))||any(notEqual(G1,D1))){ vec3 m=(D1-D0)-(G1-G0); float k=1.; vec3 T=vec3(0); for(int i=-1;i<=1;i++){ vec3 p=vP+m*(float(i)*.06); vec4 c=see(C0,T0,M0,E0,F0,p+G0),d=see(C1,T1,M1,E1,F1,p+G1); vec3 u=abs(c.rgb-d.rgb); float h=smoothstep(.3,.8,min(c.a,d.a)); k=min(k,1.-smoothstep(.02,.06,max(u.r,max(u.g,u.b)))*h); if(i==0){ T=mix(c.rgb,d.rgb,w); k=min(k,h); } } // but a mark that travels with the part (letters, edges) stays
-    vec4 c=see(C0,T0,M0,E0,F0,vP+D0),d=see(C1,T1,M1,E1,F1,vP+D1); vec3 u=abs(c.rgb-d.rgb),v=abs(mix(c.rgb,d.rgb,w)-T); k*=1.-smoothstep(.3,.8,min(c.a,d.a))*(1.-smoothstep(.04,.1,max(u.r,max(u.g,u.b))))*smoothstep(.01,.04,max(v.r,max(v.g,v.b)));
+    vec4 c=see(C0,T0,M0,E0,F0,q0),d=see(C1,T1,M1,E1,F1,q1); vec3 u=abs(c.rgb-d.rgb),v=abs(mix(c.rgb,d.rgb,w)-T); k*=1.-smoothstep(.3,.8,min(c.a,d.a))*(1.-smoothstep(.04,.1,max(u.r,max(u.g,u.b))))*smoothstep(.01,.04,max(v.r,max(v.g,v.b)));
     o=vec4(mix(o.rgb,T,k),k); } }`
+export const fixF=FIX.replace('FIXIN','in vec3 vP,vX;').replace('PLACE',''),fixSkyF=FIX.replace('FIXIN','in vec3 vD,vX; uniform vec3 uFwdF; vec3 vP;').replace('PLACE','vec3 dd=normalize(vD); vP=cameraPosition+dd*400./max(dot(dd,uFwdF),.05);')
 export const accF=/* glsl */`precision highp float; uniform sampler2D a,b; uniform float k,cap; in vec2 q; out vec4 o; void main(){ vec4 s=texture(b,q); float m=max(s.r,max(s.g,s.b)); if(m>cap) s.rgb*=cap/m; o=mix(texture(a,q),s,k); }`
 // quick lens blur while things move (the still picture uses a real lens instead)
 export const finF=/* glsl */`precision highp float; precision highp sampler3D; uniform sampler2D t,prev,uFx; uniform float uFix; uniform sampler3D lut; uniform float uLens,uFocus,uPx,uMix,uDim; uniform int uTaps; uniform vec2 res; in vec2 q; out vec4 o;

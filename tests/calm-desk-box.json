@@ -1,0 +1,113 @@
+{
+ "views": [
+  {
+   "name": "v0",
+   "t": 16.425599999999996,
+   "set": "routed",
+   "parts": {
+    "drawer": 0
+   },
+   "camera": {
+    "target": [
+     -1.5,
+     -3.5,
+     2.4
+    ],
+    "distance": 65.27338482023968,
+    "around": 35.2844207723036,
+    "up": 28,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v1",
+   "t": 40.313599999999994,
+   "set": "routed",
+   "parts": {
+    "drawer": 0,
+    "divider": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     4
+    ],
+    "distance": 53.41167849966511,
+    "around": 22.728935030140658,
+    "up": 36,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v2",
+   "t": 64.34559999999999,
+   "set": "routed",
+   "parts": {
+    "drawer": 0,
+    "divider": 0,
+    "lid": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     5
+    ],
+    "distance": 59.33944074567244,
+    "around": -20.715579227696406,
+    "up": 22,
+    "lens": 52
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v3",
+   "t": 88.08959999999999,
+   "set": "routed",
+   "parts": {
+    "drawer": 0,
+    "divider": 0,
+    "lid": 0,
+    "knob": 0
+   },
+   "camera": {
+    "target": [
+     0,
+     0,
+     5.4
+    ],
+    "distance": 53.417935309973046,
+    "around": 16.742452830188682,
+    "up": 26,
+    "lens": 56
+   },
+   "side": 0.24
+  },
+  {
+   "name": "v4",
+   "t": 110.27839999999999,
+   "set": "routed",
+   "parts": {
+    "drawer": 0,
+    "divider": 0,
+    "lid": 0,
+    "knob": 0
+   },
+   "camera": {
+    "target": [
+     -0.6,
+     0.5,
+     5
+    ],
+    "distance": 52,
+    "around": 29.19999999999999,
+    "up": 22,
+    "lens": 50
+   },
+   "side": 0.24
+  }
+ ]
+}

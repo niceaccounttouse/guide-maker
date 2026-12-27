@@ -4,16 +4,16 @@ New here? Read `START-HERE.md`. Prompts for Claude are in `PROMPTS.md`.
 
 Turns a 3D model and a list of steps into one HTML file you can open, turn, drag and test. No internet needed.
 
-This is a test version. It has two projects, with 3 steps each: the GPS charging box and a small night light.
+This is a test version. It has three projects: the GPS charging box (3 steps), a small night light (3 steps) and a desk box made from STL files (4 steps).
 
-- Open a guide: double-click `dist/gps-box.html` or `dist/night-light.html`.
+- Open a guide: double-click `dist/gps-box.html`, `dist/night-light.html` or `dist/desk-box.html`.
 - The steps: `projects/<name>/steps.json`. Everything reads this file.
 
 - Make a video: press "Make video" in the guide. You get an MP4 with sound, made from the same steps.
   Or without opening the guide: `node tests/video.mjs 0 16 my-video.mp4` (16 = fast, 48 = best quality).
 
 - Make a video with Blender's exact look (needs Blender on this PC): `node exact.mjs gps-box 120 my-video.mp4`.
-  Use 0 for the normal length. For the cleanest result (about 1 hour 20 minutes for 2 minutes of video on an RTX 2080 SUPER): `node exact.mjs gps-box 120 my-video.mp4 4 384 64`. Blender draws about 127 key pictures, the engine makes all the others from them. For a faster, slightly less exact video put `MOVE=1` in front: about 97 key pictures, about 1 hour (estimate).
+  Use 0 for the normal length. For the cleanest result (80 to 90 minutes for 2 minutes of video on an RTX 2080 SUPER): `node exact.mjs gps-box 120 my-video.mp4 4 384 64`. Blender draws 200 to 245 key pictures, the engine makes all the others from them. For a faster, slightly less exact video put `MOVE=.6` in front: about 130 key pictures, about 1 hour (estimate).
 
 ## Make it again
 Needs Blender 5, Node.js, and Python with numpy, scipy and Pillow. `node check.mjs` shows what is missing. Run in Git Bash, in this folder:

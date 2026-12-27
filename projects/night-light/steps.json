@@ -24,7 +24,7 @@
       "camera": { "target": [0, 0, 4.2], "distance": 50, "around": 20, "up": 34, "lens": 56 }, "arrow": { "at": [0, 0, 3.4] } },
     { "id": "cell", "part": "cell", "title": "Slide the battery in", "text": "Gold tip first, through the round door.",
       "good": "The end is level with the wall", "bad": "It sticks out", "show": "routed", "seconds": 2.4,
-      "camera": { "target": [0, -2.5, 3], "distance": 54, "around": 34, "up": 22, "lens": 54 }, "arrow": { "at": [0, -3.2, 2.2] } },
+      "camera": { "target": [0, -2.5, 3], "distance": 54, "around": 34, "up": 22, "lens": 54 }, "arrow": { "at": [0, -5.3, 1.3] } },
     { "id": "dome", "part": "dome", "title": "Press the dome on", "text": "Push straight down until it clicks.",
       "good": "No gap all around", "bad": "One side is higher", "show": "routed", "seconds": 2.4,
       "camera": { "target": [0, 0, 7.4], "distance": 62, "around": -20, "up": 20, "lens": 52 }, "arrow": { "at": [0, 0, 9] } }

@@ -6,7 +6,7 @@
 
 Finished videos are under **Releases** on the GitHub page.
 
-**Only want to look?** Double-click `dist/gps-box.html` or `dist/night-light.html`. No internet needed. "Make video" inside works too.
+**Only want to look?** Double-click `dist/gps-box.html`, `dist/night-light.html` or `dist/desk-box.html`. No internet needed. "Make video" inside works too.
 
 **What it needs**
 | For | Needs |
@@ -16,4 +16,4 @@ Finished videos are under **Releases** on the GitHub page.
 | Exact videos with Blender's look | + Blender 5.0 |
 | New models | + Python and Git for Windows |
 
-**Good to know:** the engine draws about 127 pictures with Blender instead of 3600, for a 2-minute video. But a weaker laptop still needs longer than a strong PC. Claude measures it for you first.
+**Good to know:** the engine draws 200 to 245 pictures with Blender instead of 3600, for a 2-minute video. But a weaker laptop still needs longer than a strong PC. Claude measures it for you first.

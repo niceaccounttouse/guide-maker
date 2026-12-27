@@ -42,7 +42,7 @@ for p in G['parts']: groups[p['id']]=grab(p['controllers'],p.get('objects',[]),G
 col=bpy.data.collections.new('BAKE'); sc.collection.children.link(col); R=[]
 for g,items in groups.items():
     for it in items:
-        me=it['me']; [me.uv_layers.remove(u) for u in list(me.uv_layers)]; me.uv_layers.new(name='LM'); o=bpy.data.objects.new('R|%s|%s'%(g,it['name']),me); col.objects.link(o); it['o']=o; it['decal']=isdecal(it['name']); R.append((g,it))
+        me=it['me']; [me.uv_layers.remove(u) for u in list(me.uv_layers)]; me.uv_layers.new(name='LM'); o=bpy.data.objects.new('R|%s|%s'%(g,it['name']),me); col.objects.link(o); it['o']=o; it['fx'] is not None and np.abs(it['fx']).max()>1e-5 and me.attributes.new('flex','FLOAT_VECTOR','POINT').data.foreach_set('vector',it['fx'].astype(np.float32).ravel()); it['decal']=isdecal(it['name']); R.append((g,it))
         try: o.cycles.use_motion_blur=False
         except Exception: pass
 H=[it['o'] for g,it in R if not it['decal']]

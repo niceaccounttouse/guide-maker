@@ -36,13 +36,20 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
   viewer walks along the mirror ray through these maps.
 - Video and still pictures mix many samples. Each sample has its own time (motion blur), lens point (blur),
   and scattered mirror ray. The browser's own encoder makes H.264 at a fixed quality, with the click sounds.
-- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s in a 2-minute video, one for each 0.3 cm or so that a
-  part moves, up to 10 times closer together in the last cm before it is home, every 3 degrees while the camera circles). For each key the engine keeps (Blender - engine) and
+- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s in a 2-minute video, one for each 0.15 to 0.2 cm that a
+  part moves, up to 10 times closer together near home, every 3 degrees while the camera circles). In the middle of a move
+  a key gets half the samples, because two close keys are mixed there. For each key the engine keeps (Blender - engine) and
   the depth. Every other picture projects the two nearest corrections back onto the moving surfaces and blends them.
   On a sliding part, shadows from other parts must stay in place. Where both key pictures show the same colour at
   the same place, that colour is used directly, except for marks that travel with the part, such as letters.
   Corrections are read at the middle of each pixel, because Blender's pictures are already smooth. The engine mixes its
   own samples with the same edge filter as Blender (Blackman-Harris, 3 pixels wide by measurement).
+- Parts that bend (a clip, an arm) are bent by the same amount in Blender's key pictures as in the engine.
+- The room picture behind everything carries the correction too, as a place 400 cm away.
+- A spot that is hidden in a key picture, deep in a narrow gap, borrows the correction of close pixels at the same depth.
+- Faces thinner than one light pixel, such as a small rounded edge, get no light from Blender's bake. `blender/pack.py` gives
+  them the light of the nearest spot that faces the same way. Without this they are black.
+- The arrow points the way the part really moves on the screen.
 - When nothing moves, the picture sharpens over 64 frames (32 on a phone) with real lens blur.
 
 - Exact mode limits how bright one sample can be. Without it, a lucky mirror ray into a lamp left white dots on thin

@@ -28,7 +28,29 @@ def soft(a,n):
 def lt(n):      # the cleaned copy if there is one that belongs to this bake
     c,r=os.path.join(O,'clean',n+'.npy'),os.path.join(O,n+'.npy')
     return np.load(c).astype(np.float32) if os.path.exists(c) and os.path.getmtime(c)>os.path.getmtime(r) else blur(ld(n))
-n=len([f for f in os.listdir(O) if f.startswith('light_') and f[6:8].isdigit()]); L=[fill(lt('light_%02d'%i)) for i in range(n)]; T=[lt('table_%02d'%i) for i in range(n)]
+# faces thinner than one light pixel (a small rounded edge) got no light at all from Blender: give those pixels the light of the nearest spot that has some and faces the same way
+def thin(M):      # M = pixels that have light in some picture. Returns pixels without light, and for each the 4 best pixels to copy from
+    g=json.load(open(O+'/geo.json')); b=open(O+'/geo.bin','rb').read(); S=M.shape[0]; to=[]; fr=[]; from scipy.spatial import cKDTree
+    by={}
+    for d in g['draws']: by.setdefault(d['group'],[]).append(d)
+    for ds in by.values():
+        P_,N_,X_=[],[],[]
+        for d in ds:
+            f=lambda k,t:np.frombuffer(b,t,d[k][1],d[k][0]); I=f('idx',np.uint32).reshape(-1,3); p=f('pos',np.float32).reshape(-1,3)[I]; n=f('nor',np.int16).reshape(-1,3)[I]/32767.; u=f('uv',np.uint16).reshape(-1,2)[I]/65535.*S
+            e=np.linalg.norm(u-np.roll(u,1,1),axis=2).max(1); v,w=u[:,1]-u[:,0],u[:,2]-u[:,0]; a=np.abs(v[:,0]*w[:,1]-v[:,1]*w[:,0])/2; k=np.ceil(np.maximum(a*8,e*4)).astype(int)+3; k[e<.05]=0      # labels borrow one spot of the face below: skip them
+            i=np.repeat(np.arange(len(I)),k); j=np.arange(len(i))-np.repeat(np.cumsum(k)-k,k); x=(j*.7548776662+.5)%1; y=(j*.5698402910+.5)%1; s=np.sqrt(x); w=np.stack([1-s,s*(1-y),s*y],1)[:,:,None]
+            P_.append((p[i]*w).sum(1)); N_.append((n[i]*w).sum(1)); X_.append((u[i]*w).sum(1))
+        P_,N_,X_=map(np.vstack,(P_,N_,X_)); N_/=np.linalg.norm(N_,axis=1)[:,None]+1e-9; Q=np.hstack([P_,N_]).astype(np.float32); at=lambda x:np.clip(x[:,1],0,S-1).astype(int)*S+np.clip(x[:,0],0,S-1).astype(int)
+        own=at(X_); has=M.ravel()[own]; c,ix=np.unique(own[has],return_index=True)
+        if len(c)<4: continue
+        tree=cKDTree(Q[has][ix]); T_=[];R_=[]
+        for o in((0,0),(-.5,-.5),(.5,-.5),(-.5,.5),(.5,.5)):      # the pixels the viewer mixes at this spot
+            t=at(X_+o); q=~M.ravel()[t]; T_.append(t[q]); R_.append(Q[q])
+        T_=np.concatenate(T_); R_=np.vstack(R_)
+        if len(T_): t,ix=np.unique(T_,return_index=True); to.append(t); fr.append(c[tree.query(R_[ix],4)[1]])
+    return (np.concatenate(to),np.vstack(fr)) if to else (np.zeros(0,int),np.zeros((0,4),int))
+def lend(a,t,f): h=a.reshape(-1,3).copy(); h[t]=h[f].mean(1); return h.reshape(a.shape)
+n=len([f for f in os.listdir(O) if f.startswith('light_') and f[6:8].isdigit()]); L=[lt('light_%02d'%i) for i in range(n)]; HOLE=thin(np.max([a.sum(2) for a in L],0)>1e-4); print('thin faces:',len(HOLE[0]),'light pixels filled'); L=[fill(lend(a,*HOLE)) for a in L]; T=[lt('table_%02d'%i) for i in range(n)]
 rg=float(max(np.percentile(np.concatenate([a[::3,::3].ravel() for a in L+T]),99.98),1.)); enc=lambda a:np.sqrt(np.clip(a/rg,0,1)); meta['range']=rg; meta['layers']=n
 with ThreadPoolExecutor(8) as ex: A['light']=list(ex.map(lambda a:webp(enc(a),90),L)); A['table']=list(ex.map(lambda a:webp(enc(a),90),T))
 meta['size']=L[0].shape[0]; meta['tsize']=T[0].shape[0]
