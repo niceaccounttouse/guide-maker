@@ -1,0 +1,91 @@
+{
+ "views": [
+  {
+   "name": "c0",
+   "t": 37.1,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 7
+   },
+   "camera": {
+    "target": [
+     -0.4,
+     1,
+     8.3
+    ],
+    "distance": 62.95681260010679,
+    "around": -26.19954618259477,
+    "up": 24,
+    "lens": 52
+   },
+   "side": 0.24
+  },
+  {
+   "name": "c1",
+   "t": 64.2,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 0,
+    "gps": 9
+   },
+   "camera": {
+    "target": [
+     -0.4,
+     0.5,
+     9.4
+    ],
+    "distance": 65.35517351841965,
+    "around": -18.470368392952484,
+    "up": 19,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "c2",
+   "t": 80,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 0,
+    "gps": 0
+   },
+   "camera": {
+    "target": [
+     -0.4,
+     0.5,
+     9.4
+    ],
+    "distance": 63.330613988254136,
+    "around": -14.779765082754938,
+    "up": 19,
+    "lens": 54
+   },
+   "side": 0.24
+  },
+  {
+   "name": "c3",
+   "t": 102.4,
+   "set": "routed",
+   "parts": {
+    "clip": 0,
+    "top": 0,
+    "gps": 0
+   },
+   "camera": {
+    "target": [
+     -0.6,
+     0.5,
+     5
+    ],
+    "distance": 52,
+    "around": -28.264550264550266,
+    "up": 20,
+    "lens": 50
+   },
+   "side": 0.24
+  }
+ ]
+}

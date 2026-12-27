@@ -107,7 +107,7 @@ void main(){ mid(); vec4 a=one(C0,M0,E0,F0,vP+D0),b=one(C1,M1,E1,F1,vP+D1); floa
   if(any(notEqual(G0,D0))||any(notEqual(G1,D1))){ vec3 m=(D1-D0)-(G1-G0); float k=1.; vec3 T=vec3(0); for(int i=-1;i<=1;i++){ vec3 p=vP+m*(float(i)*.06); vec4 c=see(C0,T0,M0,E0,F0,p+G0),d=see(C1,T1,M1,E1,F1,p+G1); vec3 u=abs(c.rgb-d.rgb); float h=smoothstep(.3,.8,min(c.a,d.a)); k=min(k,1.-smoothstep(.02,.06,max(u.r,max(u.g,u.b)))*h); if(i==0){ T=mix(c.rgb,d.rgb,w); k=min(k,h); } } // but a mark that travels with the part (letters, edges) stays
     vec4 c=see(C0,T0,M0,E0,F0,vP+D0),d=see(C1,T1,M1,E1,F1,vP+D1); vec3 u=abs(c.rgb-d.rgb),v=abs(mix(c.rgb,d.rgb,w)-T); k*=1.-smoothstep(.3,.8,min(c.a,d.a))*(1.-smoothstep(.04,.1,max(u.r,max(u.g,u.b))))*smoothstep(.01,.04,max(v.r,max(v.g,v.b)));
     o=vec4(mix(o.rgb,T,k),k); } }`
-export const accF=/* glsl */`precision highp float; uniform sampler2D a,b; uniform float k; in vec2 q; out vec4 o; void main(){ o=mix(texture(a,q),texture(b,q),k); }`
+export const accF=/* glsl */`precision highp float; uniform sampler2D a,b; uniform float k,cap; in vec2 q; out vec4 o; void main(){ vec4 s=texture(b,q); float m=max(s.r,max(s.g,s.b)); if(m>cap) s.rgb*=cap/m; o=mix(texture(a,q),s,k); }`
 // quick lens blur while things move (the still picture uses a real lens instead)
 export const finF=/* glsl */`precision highp float; precision highp sampler3D; uniform sampler2D t,prev,uFx; uniform float uFix; uniform sampler3D lut; uniform float uLens,uFocus,uPx,uMix,uDim; uniform int uTaps; uniform vec2 res; in vec2 q; out vec4 o;
 float coc(float z){return clamp(uLens*abs(z-uFocus)/max(z,1.)*uPx,0.,14.);}

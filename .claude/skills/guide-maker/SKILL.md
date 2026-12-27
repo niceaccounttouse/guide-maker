@@ -34,10 +34,10 @@ Talk to the user in plain, friendly English with short sentences. Say honestly w
 `tests/video.mjs` and `exact.mjs` read `dist/<name>.html`, so build first. The quick video is less exact than the exact one.
 
 ## Speed: measure, do not guess
-On an RTX 2080 SUPER, a 2-minute 1080p video at best quality took 54 minutes. The quick exact one took about 10. Every picture at 96 samples in Blender would take about 9 hours (estimate).
-Most of the time is Blender drawing about 87 key pictures, so a weaker card needs more time in proportion. Before a long run:
+On an RTX 2080 SUPER, a 2-minute 1080p video at best quality took 75 to 79 minutes. The quick exact one took about 10 with fewer key pictures (not timed again since). Every picture at 96 samples in Blender would take about 9 hours (estimate).
+Most of the time is Blender drawing about 127 key pictures, so a weaker card needs more time in proportion. Before a long run:
 1. Draw one key picture and time it (see "One picture" below).
-2. Tell the user: time for one x number of keys, plus the engine part. Then ask if they want best or quick.
+2. Tell the user: time for one x number of keys, plus the engine part. Then ask if they want best or quick. `MOVE=1` in front of the command gives about 97 key pictures instead of 127: about 20% faster (estimate), more wrong spots when a part snaps in.
 Run long jobs in the background. Do not start two jobs that use the graphics card at once.
 If a run stopped halfway, run the same command with `KEEP=1` in front: finished key pictures are used again. Never use `KEEP=1` after the model, camera, times or steps changed.
 On a very weak laptop: use the guide's own video maker, or draw exact videos on the strong PC.
@@ -72,7 +72,7 @@ steps.json:
 - Only two models were ever made: the GPS box and the night light. A model from STL, 3MF or GLB files was never tried. More than 3 steps was never tried. Tell the user this.
 - One room, one set of lamps. Other rooms were never tried.
 - See-through and glowing parts are not supported well.
-- The average difference from a perfect picture is smaller than Blender at 96 samples. Clearly wrong spots are still more common than in Blender, mostly at the edges of moving shadows. Look at frames with a moving part before you hand over a video: `node tests/frames.mjs out.mp4 build/shots/f_ 10 20 30`.
+- The average difference from a perfect picture is smaller than Blender at 96 samples. At most tested moments clearly wrong spots are as rare as in Blender or rarer. In the worst moments, halfway between two key pictures while a part moves, they are still a bit more common (0.12 to 0.13% of the picture, Blender 0.09 to 0.10%), mostly at the edges of moving shadows. A thin, very bright reflection can look slightly uneven up close. Look at frames with a moving part before you hand over a video: `node tests/frames.mjs out.mp4 build/shots/f_ 10 20 30`.
 - Tested on Windows with an NVIDIA card. AMD, Intel and no card should work, but were not tested. A real Android phone was not tested.
 
 ## Rules

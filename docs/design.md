@@ -36,14 +36,17 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
   viewer walks along the mirror ray through these maps.
 - Video and still pictures mix many samples. Each sample has its own time (motion blur), lens point (blur),
   and scattered mirror ray. The browser's own encoder makes H.264 at a fixed quality, with the click sounds.
-- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s in a 2-minute video, one for each 0.5 cm or so that a
-  part moves, every 3 degrees while the camera circles). For each key the engine keeps (Blender - engine) and
+- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s in a 2-minute video, one for each 0.3 cm or so that a
+  part moves, up to 10 times closer together in the last cm before it is home, every 3 degrees while the camera circles). For each key the engine keeps (Blender - engine) and
   the depth. Every other picture projects the two nearest corrections back onto the moving surfaces and blends them.
   On a sliding part, shadows from other parts must stay in place. Where both key pictures show the same colour at
   the same place, that colour is used directly, except for marks that travel with the part, such as letters.
   Corrections are read at the middle of each pixel, because Blender's pictures are already smooth. The engine mixes its
   own samples with the same edge filter as Blender (Blackman-Harris, 3 pixels wide by measurement).
 - When nothing moves, the picture sharpens over 64 frames (32 on a phone) with real lens blur.
+
+- Exact mode limits how bright one sample can be. Without it, a lucky mirror ray into a lamp left white dots on thin
+  shiny edges. The correction from Blender brings the missing light back.
 
 ## Tried and dropped
 Path tracer in the browser (three-gpu-pathtracer 0.0.23, same parts, 1280x720, RTX 2080 SUPER while another

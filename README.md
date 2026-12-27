@@ -13,7 +13,7 @@ This is a test version. It has two projects, with 3 steps each: the GPS charging
   Or without opening the guide: `node tests/video.mjs 0 16 my-video.mp4` (16 = fast, 48 = best quality).
 
 - Make a video with Blender's exact look (needs Blender on this PC): `node exact.mjs gps-box 120 my-video.mp4`.
-  Use 0 for the normal length. For the cleanest result (about 1 hour for 2 minutes of video on an RTX 2080 SUPER): `node exact.mjs gps-box 120 my-video.mp4 4 384 64`. Blender draws a few key pictures, the engine makes all the others from them.
+  Use 0 for the normal length. For the cleanest result (about 1 hour 20 minutes for 2 minutes of video on an RTX 2080 SUPER): `node exact.mjs gps-box 120 my-video.mp4 4 384 64`. Blender draws about 127 key pictures, the engine makes all the others from them. For a faster, slightly less exact video put `MOVE=1` in front: about 97 key pictures, about 1 hour (estimate).
 
 ## Make it again
 Needs Blender 5, Node.js, and Python with numpy, scipy and Pillow. `node check.mjs` shows what is missing. Run in Git Bash, in this folder:

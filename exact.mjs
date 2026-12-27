@@ -1,7 +1,7 @@
 // Makes the video with Blender's exact look: Blender draws a few key pictures, the engine makes all the others from them.
 // node exact.mjs [project] [seconds, 0 = normal] [out.mp4] [every, seconds between keys] [Blender samples] [mixed pictures]
 import fs from 'fs';import {spawnSync} from 'child_process';import {blender} from './find.mjs'
-const [prj='gps-box',sec,out,every,spp,n]=process.argv.slice(2),o={seconds:+sec||undefined,every:+every||Math.max(1,(+sec||0)/30),move:+(process.env.MOVE||1)},BL=blender(),dir=`build/${prj}/keys`
+const [prj='gps-box',sec,out,every,spp,n]=process.argv.slice(2),o={seconds:+sec||undefined,every:+every||Math.max(1,(+sec||0)/30),move:+(process.env.MOVE||.6)},BL=blender(),dir=`build/${prj}/keys`
 process.env.PRJ=prj;const{open}=await import('./tests/lib.mjs')
 const t0=Date.now(),S=()=>((Date.now()-t0)/1000).toFixed(1)+' s';if(!process.env.KEEP)fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
 const{b,p,err}=await open();const V=await p.evaluate(o=>guide.keys(o.seconds,o.every,o.move),o);fs.writeFileSync(`${dir}/keys.json`,JSON.stringify({views:V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`))}));console.log(V.length,'key pictures for Blender')
