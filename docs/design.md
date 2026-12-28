@@ -36,14 +36,19 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
   viewer walks along the mirror ray through these maps.
 - Video and still pictures mix many samples. Each sample has its own time (motion blur), lens point (blur),
   and scattered mirror ray. The browser's own encoder makes H.264 at a fixed quality, with the click sounds.
-- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s in a 2-minute video, one for each 0.15 to 0.2 cm that a
-  part moves, up to 10 times closer together near home, every 3 degrees while the camera circles). In the middle of a move
+- Exact mode (`exact.mjs`): Blender draws key pictures (at least every 4 s, one for each 0.45% of the camera distance that a
+  part moves, up to 10 times closer together near home, every 1.5 degrees while the camera circles). In the middle of a move
   a key gets half the samples, because two close keys are mixed there. For each key the engine keeps (Blender - engine) and
   the depth. Every other picture projects the two nearest corrections back onto the moving surfaces and blends them.
   On a sliding part, shadows from other parts must stay in place. Where both key pictures show the same colour at
   the same place, that colour is used directly, except for marks that travel with the part, such as letters.
   Corrections are read at the middle of each pixel, because Blender's pictures are already smooth. The engine mixes its
   own samples with the same edge filter as Blender (Blackman-Harris, 3 pixels wide by measurement).
+- The correction gets the same motion blur as the moving part. On a soft edge, where front and back mix in one pixel,
+  the front surface decides. A key picture that shows a place only at its very edge counts very little there.
+- Exact videos have no glow on the moving part. The correction knows no glow, and mixing the two gave purple streaks.
+- A video has no waiting to fill time: 1.5 s to read, the move, 2.4 s to see the result. Asking for a longer video
+  only slows the moves (up to 2.2 times) and the last turn.
 - Parts that bend (a clip, an arm) are bent by the same amount in Blender's key pictures as in the engine.
 - The room picture behind everything carries the correction too, as a place 400 cm away.
 - A spot that is hidden in a key picture, deep in a narrow gap, borrows the correction of close pixels at the same depth.

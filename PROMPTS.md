@@ -4,17 +4,17 @@ Open this folder in Claude Code first. Then paste one of these.
 
 ## 1. Set everything up (paste this first)
 ```
-Use the guide-maker skill. Set up everything on this laptop so the engine works. Run node restore.mjs and npm install. Then run node check.mjs, tell me what is missing, and ask me before you install a program. Then test that it works, measure how fast this laptop is, and tell me in simple words what I can make here and how long a 2-minute video will take.
+Use the guide-maker skill. Set up everything on this laptop so the engine works. Run node restore.mjs and npm install. Then run node check.mjs, tell me what is missing, and ask me before you install a program. Then test that it works, measure how fast this laptop is, and tell me in simple words what I can make here and how long a video with Blender's look will take.
 ```
 
 ## 2. Make a video
 ```
-Use the guide-maker skill. Make a 2-minute video of the night-light project in the best quality. First measure one picture and tell me how long it will take. When it is done, check the frames and show me.
+Use the guide-maker skill. Make an exact video of the night-light project, with slow moves (120). First measure one picture and tell me how long it will take. When it is done, check the frames and show me.
 ```
 
 ## 3. Make a quick video
 ```
-Use the guide-maker skill. Make a quick 30-second video of the gps-box project, without Blender.
+Use the guide-maker skill. Make a quick video of the gps-box project, without Blender.
 ```
 
 ## 4. Change the text or the camera

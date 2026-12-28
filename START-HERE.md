@@ -16,4 +16,4 @@ Finished videos are under **Releases** on the GitHub page.
 | Exact videos with Blender's look | + Blender 5.0 |
 | New models | + Python and Git for Windows |
 
-**Good to know:** the engine draws 200 to 245 pictures with Blender instead of 3600, for a 2-minute video. But a weaker laptop still needs longer than a strong PC. Claude measures it for you first.
+**Good to know:** the engine draws about 175 pictures with Blender instead of about 1000, for a 32-second video. But a weaker laptop still needs longer than a strong PC. Claude measures it for you first.

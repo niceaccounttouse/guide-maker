@@ -98,27 +98,29 @@ export const quadV=/* glsl */`out vec2 q; void main(){ q=position.xy*.5+.5; gl_P
 // Blender's exact look, carried from two key pictures onto every surface in between.
 // vP is where a spot is now, D0/D1 bring it to where it was in the key picture, M0/M1 find it in that picture
 export const difF=/* glsl */`precision highp float; uniform sampler2D cyc,live,z; in vec2 q; out vec4 o; void main(){ o=vec4(texture(cyc,q).rgb-texture(live,q).rgb,texture(z,q).a); }`
-const FIX=/* glsl */`precision highp float; uniform sampler2D C0,C1,T0,T1; uniform mat4 M0,M1; uniform vec3 E0,E1,F0,F1,D0,D1,G0,G1; uniform float w,uZf; uniform mat4 Mc; uniform vec2 uRes; uniform float X0,X1; FIXIN out vec4 o; vec3 q0,q1;
+const FIX=/* glsl */`precision highp float; uniform sampler2D C0,C1,T0,T1; uniform mat4 M0,M1; uniform vec3 E0,E1,F0,F1,D0,D1,G0,G1; uniform float w,uZf; uniform mat4 Mc; uniform vec2 uRes; uniform float X0,X1; uniform sampler2D ZA; FIXIN layout(location=0) out vec4 o; layout(location=1) out vec4 ow; vec3 q0,q1;
 // the key pictures are already smooth: read them as seen through the middle of the pixel and of the lens
 vec2 of; void mid(){ vec4 c=Mc*vec4(vP,1.); of=c.xy/c.w*.5+.5-gl_FragCoord.xy/uRes; }
 // hidden in the key picture (deep in a narrow gap)? Then borrow from the closest pixels that show something at the same depth
-vec4 one(sampler2D C,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); vec2 q=c.xy/c.w*.5+.5-of; vec2 e=min(q,1.-q); vec4 t=textureLod(C,q,0.); float z=dot(p-E,F),tol=.11+.02*max(0.,abs(z-uZf)-6.),in_=smoothstep(-.001,.012,min(e.x,e.y)),k=1.-smoothstep(1.,3.,abs(t.a-z)/tol); if(k>.5) return vec4(t.rgb,in_*k);
+vec4 one(sampler2D C,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); vec2 q=c.xy/c.w*.5+.5-of; vec2 e=min(q,1.-q); vec4 t=textureLod(C,q,0.); float z=dot(p-E,F),tol=.11+.02*max(0.,abs(z-uZf)-6.),ed=min(e.x,e.y),in_=max(smoothstep(-.001,.012,ed),.002*smoothstep(-.03,-.001,ed)) /* just outside the key picture: its border is still the best guess */,k=1.-smoothstep(1.,3.,abs(t.a-z)/tol); if(k>.5) return vec4(t.rgb,in_*k);
   float oc=smoothstep(2.,4.,(z-t.a)/tol); if(oc<=0.) return vec4(t.rgb,in_*max(k,.004)); // not hidden: this is a smooth edge, and it needs its own mix
   vec4 s=vec4(0); float near=t.a; for(int i=0;i<16;i++){ float r=1.5+float(i)*.45,a=float(i)*2.39996; vec4 x=textureLod(C,q+vec2(cos(a),sin(a))*r/uRes,0.); if(r<3.6) near=min(near,x.a); s+=vec4(x.rgb,1.)*(1.-smoothstep(1.,2.,abs(x.a-z)/tol))/(r*r); }
   oc*=1.-smoothstep(.5,1.5,(t.a-near)/tol); return vec4(mix(t.rgb,s.rgb/max(s.a,1e-4),oc*smoothstep(0.,.02,s.a)),in_*max(k,.004)); }
 // Blender's own colour at a place, and how sure we are that this surface is there
 vec4 see(sampler2D C,sampler2D T,mat4 M,vec3 E,vec3 F,vec3 p){ vec4 c=M*vec4(p,1.); return vec4(texture(T,c.xy/c.w*.5+.5-of).rgb,one(C,M,E,F,p).a); }
-void main(){ PLACE mid(); q0=vP+D0+vX*X0; q1=vP+D1+vX*X1; vec4 a=one(C0,M0,E0,F0,q0),b=one(C1,M1,E1,F1,q1); float x=a.a*(1.-w),y=b.a*w,s=x+y; o=vec4((a.rgb*x+b.rgb*y)/max(s,1e-4)*smoothstep(0.,.003,s),0.);
+void main(){ PLACE mid(); q0=vP+D0+vX*X0; q1=vP+D1+vX*X1; vec4 a=one(C0,M0,E0,F0,q0),b=one(C1,M1,E1,F1,q1); float x=a.a*(1.-w),y=b.a*w,s=x+y; o=vec4((a.rgb*x+b.rgb*y)/max(s,1e-6)*smoothstep(0.,.0003,s),0.);
   // a part slides: light that stays in place (a shadow at a hole) must not travel with it. Both key pictures show the same colour here? Then take that colour
   if(any(notEqual(G0,D0))||any(notEqual(G1,D1))){ vec3 m=(D1-D0)-(G1-G0); float k=1.; vec3 T=vec3(0); for(int i=-1;i<=1;i++){ vec3 p=vP+m*(float(i)*.06); vec4 c=see(C0,T0,M0,E0,F0,p+G0),d=see(C1,T1,M1,E1,F1,p+G1); vec3 u=abs(c.rgb-d.rgb); float h=smoothstep(.3,.8,min(c.a,d.a)); k=min(k,1.-smoothstep(.02,.06,max(u.r,max(u.g,u.b)))*h); if(i==0){ T=mix(c.rgb,d.rgb,w); k=min(k,h); } } // but a mark that travels with the part (letters, edges) stays
     vec4 c=see(C0,T0,M0,E0,F0,q0),d=see(C1,T1,M1,E1,F1,q1); vec3 u=abs(c.rgb-d.rgb),v=abs(mix(c.rgb,d.rgb,w)-T); k*=1.-smoothstep(.3,.8,min(c.a,d.a))*(1.-smoothstep(.04,.1,max(u.r,max(u.g,u.b))))*smoothstep(.01,.04,max(v.r,max(v.g,v.b)));
-    o=vec4(mix(o.rgb,T,k),k); } }`
+    o=vec4(mix(o.rgb,T,k),k); }
+  // on a soft edge the surface in front decides: its key pixel already holds the same mix of front and back
+  vec4 cc=Mc*vec4(vP,1.); float zd=cc.w-texelFetch(ZA,ivec2(gl_FragCoord.xy),0).a,zt=.11+.02*max(0.,abs(cc.w-uZf)-6.),wt=mix(1.,.04,smoothstep(1.,3.,zd/zt)); o*=wt; ow=vec4(wt); }`
 export const fixF=FIX.replace('FIXIN','in vec3 vP,vX;').replace('PLACE',''),fixSkyF=FIX.replace('FIXIN','in vec3 vD,vX; uniform vec3 uFwdF; vec3 vP;').replace('PLACE','vec3 dd=normalize(vD); vP=cameraPosition+dd*400./max(dot(dd,uFwdF),.05);')
 export const accF=/* glsl */`precision highp float; uniform sampler2D a,b; uniform float k,cap; in vec2 q; out vec4 o; void main(){ vec4 s=texture(b,q); float m=max(s.r,max(s.g,s.b)); if(m>cap) s.rgb*=cap/m; o=mix(texture(a,q),s,k); }`
 // quick lens blur while things move (the still picture uses a real lens instead)
-export const finF=/* glsl */`precision highp float; precision highp sampler3D; uniform sampler2D t,prev,uFx; uniform float uFix; uniform sampler3D lut; uniform float uLens,uFocus,uPx,uMix,uDim; uniform int uTaps; uniform vec2 res; in vec2 q; out vec4 o;
+export const finF=/* glsl */`precision highp float; precision highp sampler3D; uniform sampler2D t,prev,uFx,uFw; uniform float uFix; uniform sampler3D lut; uniform float uLens,uFocus,uPx,uMix,uDim; uniform int uTaps; uniform vec2 res; in vec2 q; out vec4 o;
 float coc(float z){return clamp(uLens*abs(z-uFocus)/max(z,1.)*uPx,0.,14.);}
 vec3 agx(vec3 c){ vec3 l=(log2(max(c,vec3(1e-6)))+10.)/16.; return texture(lut,clamp(l,0.,1.)*(47./48.)+.5/48.).rgb; }
 void main(){ vec4 c=texture(t,q); vec3 s=c.rgb; if(uTaps>0){ float r0=coc(c.a),w=1.; vec3 m=min(s,vec3(12.)); float R=0.; for(int i=0;i<6;i++){float a=float(i)*1.0472; R=max(R,coc(texture(t,q+vec2(cos(a),sin(a))*6./res).a));} R=max(R,r0);
     if(R>.7){ for(int i=0;i<uTaps;i++){ float f=(float(i)+.5)/float(uTaps),a=float(i)*2.39996; float r=sqrt(f)*R; vec4 x=texture(t,q+vec2(cos(a),sin(a))*r/res); float cr=x.a>c.a+.5?min(coc(x.a),r0*1.0+.5):coc(x.a); float k=smoothstep(r-1.,r+.5,cr); m+=min(x.rgb,vec3(12.))*k; w+=k; } s=m/w; } }
-  if(uMix>0.) s=mix(s,texture(prev,q).rgb,uMix); vec3 g=agx(s); if(uFix>.5) { vec4 f=texture(uFx,q); g=clamp(g*(1.-f.a)+f.rgb,0.,1.); }; g*=uDim; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); o=vec4(g+(n-.5)/255.,1.); }`
+  if(uMix>0.) s=mix(s,texture(prev,q).rgb,uMix); vec3 g=agx(s); if(uFix>.5) { vec4 f=texture(uFx,q)/max(texture(uFw,q).r,1e-4); g=clamp(g*(1.-f.a)+f.rgb,0.,1.); }; g*=uDim; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); o=vec4(g+(n-.5)/255.,1.); }`

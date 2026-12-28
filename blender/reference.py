@@ -34,7 +34,20 @@ def bend(p,on):
     d=on.get(p['id']); f=p['flex']
     if d is None or d<=1e-4: return 0
     x=min(1,max(0,(f['from']-d)/(f['from']-f['full']))); return x*x*(3-2*x)*min(1,d/.12)
+def cam(k): a,h=math.radians(k['around']),math.radians(k['up']); t=Vector(k['target']); e=t+Vector((math.sin(a)*math.cos(h),-math.cos(a)*math.cos(h),math.sin(h)))*k['distance']; return e,(t-e).to_track_quat('-Z','Y').to_euler()
+def spot(g,d): q=MV[g]['path']; return Vector(q[0]['move']).lerp(Vector(q[-1]['move']),d/q[-1]['at'])
+def blur(v):      # real motion blur: the camera and the moving parts travel from where the shutter opens to where it closes
+    sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.5; sc.render.motion_blur_position='CENTER'; bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
+    for o in[c]+[o for o in R if o.name.split('|')[1] in MV]:
+        o.cycles.use_motion_blur=True; o.animation_data_clear(); g=None if o is c else o.name.split('|')[1]
+        for w,f in((v['open'],9.75),(v['close'],10.25)):
+            if g is None: o.location,o.rotation_euler=cam(w['camera']); o.keyframe_insert('rotation_euler',frame=f)
+            elif g not in w['parts']: continue
+            else: o.location=spot(g,w['parts'][g])
+            o.keyframe_insert('location',frame=f)
+    sc.frame_set(10)
 for v in V:
+    if 'open' in v and os.path.exists(os.path.join(OUT,PRE+v['name']+'.png')): continue      # a stopped full video goes on where it was
     if len(A)>6 and v['name'] not in A[6].split(','): continue
     for o in R:
         g=o.name.split('|')[1]; on=True
@@ -46,4 +59,6 @@ for v in V:
     for o,b,f,ps in FX: o.data.vertices.foreach_set('co',b+f*sum(bend(p,v['parts']) for p in ps)); o.data.update()
     cy.samples=int(A[3])//(2 if v.get('mid') else 1)      # in the middle of a move the engine mixes two close pictures: half the samples are enough
     k=v['camera']; a,h=math.radians(k['around']),math.radians(k['up']); t=Vector(k['target']); e=t+Vector((math.sin(a)*math.cos(h),-math.cos(a)*math.cos(h),math.sin(h)))*k['distance']
-    c.location=e; c.rotation_euler=(t-e).to_track_quat('-Z','Y').to_euler(); cd.lens=k['lens']; cd.shift_x=-v.get('side',0)/2; cd.dof.focus_distance=k['distance']; sc.render.filepath=os.path.join(OUT,PRE+v['name']+'.png'); bpy.ops.render.render(write_still=True); print('REF',v['name'],flush=True)
+    c.location=e; c.rotation_euler=(t-e).to_track_quat('-Z','Y').to_euler(); cd.lens=k['lens']; cd.shift_x=-v.get('side',0)/2; cd.dof.focus_distance=k['distance']
+    if 'open' in v: blur(v)
+    sc.render.filepath=os.path.join(OUT,PRE+v['name']+'.png'); bpy.ops.render.render(write_still=True); print('REF',v['name'],flush=True)
