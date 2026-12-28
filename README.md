@@ -34,7 +34,7 @@ Run the race yourself: `node full.mjs gps-box 120 blender.mp4`, then `node tests
 ## On a laptop
 `node laptop.mjs gps-box` draws a few pictures and tells you how long a video takes on that computer, with this engine and with Blender alone. The test itself takes 3 to 30 minutes, longer on a very slow laptop.
 
-Measured on this PC with Blender on the processor only, like a computer without a strong graphics card (Intel i9-9900, GPS box, 32 s). All are estimates from a few pictures:
+Measured on this PC with Blender on the processor only, like a computer without a strong graphics card (Intel i9-9900, GPS box at normal speed, 23 s). All are estimates from a few pictures:
 
 | | Time | Faster than Blender alone |
 |---|---|---|
@@ -44,7 +44,7 @@ Measured on this PC with Blender on the processor only, like a computer without 
 
 - "Light" was compared with very clean pictures on the desk box: about as close as Blender at 96 samples, a little worse while a part moves.
 - Without Blender, "Make video" in the guide is much faster. The look is close, but less exact.
-- In this test the engine's own part still ran on a strong graphics card. A real laptop was not tested. Drawing without any graphics card was tried too: it works, but very slowly.
+- In this test the engine's own part still ran on a strong graphics card. On a real laptop (Dell Latitude 5400, i5-8365U, Intel UHD 620) the same 23 s video would take about 122 hours with Blender alone, 51 hours normal and 29 hours light (estimates). A quick video without Blender took 16 minutes there (measured). Drawing without any graphics card was tried too: it works, but very slowly.
 - Plug in the charger and turn off sleep. Stopped halfway? Put `KEEP=1` in front of the same command.
 
 ## Make it again

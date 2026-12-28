@@ -107,7 +107,7 @@ const CAP=1;let cap=1e9
 function sample(k,n){lightNow();if(k===0)nearFirst();const a=2.39996*k,r=Math.sqrt((k+.5)/n);placeCam(r*Math.cos(a),r*Math.sin(a),soft(halton(k+1,2)),soft(halton(k+1,3)));U.uJ.value.set((.5+k*.7548776662)%1,(.5+k*.5698402910)%1,1);R.setRenderTarget(rs);R.clear();R.render(scene,cam);U.uJ.value.z=0;acc.uniforms.a.value=ra.texture;acc.uniforms.b.value=rs.texture;acc.uniforms.k.value=1/(k+1);acc.uniforms.cap.value=cap;quad(acc,rb);if(film.slow&&k%8===7)rest();[ra,rb]=[rb,ra]}
 // slow graphics chips (laptops): wait until the chip has done its work. Too much waiting work makes Windows or Chrome stop the page
 const one=new Float32Array(4),rest=()=>{const g=R.getContext();g.readPixels(0,0,1,1,g.RGBA,g.FLOAT,one)}
-function draw(){lightNow();const moving=need;if(moving){if(phone)U.uTr.value=0;placeCam();R.setRenderTarget(rt);R.clear();R.render(scene,cam);fin.uniforms.t.value=rt.texture;fin.uniforms.uTaps.value=phone?14:28}
+function draw(){lightNow();const moving=need;if(moving){if(weak)U.uTr.value=0;placeCam();R.setRenderTarget(rt);R.clear();R.render(scene,cam);fin.uniforms.t.value=rt.texture;fin.uniforms.uTaps.value=weak?14:28}
   else{sample(still,STILL);still++;fin.uniforms.t.value=ra.texture;fin.uniforms.uTaps.value=0;if(still<10&&!forced)return}
   fin.uniforms.uMix.value=mixT;fin.uniforms.prev.value=hist.texture;quad(fin,null)}
 const keep=()=>{fin.uniforms.t.value=still>=10?ra.texture:rt.texture;const u=fin.uniforms;acc.uniforms.a.value=acc.uniforms.b.value=u.t.value;acc.uniforms.k.value=1;quad(acc,hist);mixT=1;dirty()}
@@ -116,8 +116,10 @@ function tick(now){requestAnimationFrame(tick);if(forced)return;const raw=now-la
   for(const a of[...anims]){a.t+=dt;a.f(Math.min(a.t,a.sec),dt);act=true;if(a.t>=a.sec){anims.splice(anims.indexOf(a),1);a.done?.()}}
   const k=1-Math.exp(-dt*9);let mv=0;for(const q of['distance','around','up','lens']){const e=ct[q]-cs[q];cs[q]+=e*k;mv+=Math.abs(e)}for(let i=0;i<3;i++){const e=ct.target[i]-cs.target[i];cs.target[i]+=e*k;mv+=Math.abs(e)}{const e=shiftT-shift;shift+=e*k;mv+=Math.abs(e)*20;const f=sideT-side;side+=f*k;mv+=Math.abs(f)*20}
   if(mv>.004)act=true;if(mixT>0){mixT=Math.max(0,mixT-dt/.35);act=true}if(hint(now))act=true;if(drag)act=true
-  if(act){need=true;still=0;draw();need=false;adapt(raw)}else if(need){draw();need=false}else if(still<STILL)draw()}
-function adapt(ms){if(document.hidden||ms>200)return;if(ms>26)slow++;else if(ms<18.5)fast++;if(slow+fast>=45){const top=Math.min(devicePixelRatio,phone?1.75:2);if(slow>18&&pr>.75){pr=Math.max(.75,pr*.85);size()}else if(slow<2&&pr<top&&capUp){pr=Math.min(top,pr*1.1);size()}if(slow>18)capUp=false;slow=fast=0}}
+  if(act){adapt(raw) /* before drawing: a new size wipes the screen */;need=true;still=0;draw();need=false}else if(need){draw();need=false}else if(still<STILL)draw()}
+function adapt(ms){if(document.hidden||ms>1000||mixT>0)return; /* not during a fade: a new size also wipes the old picture */ if(ms>26)slow++;else if(ms<18.5)fast++;const min=phone?.75:.6,top=Math.min(devicePixelRatio,phone?1.75:2);if(slow>=12&&slow>fast*.66){capUp=false;if(!weak)weak=true;else if(pr>min){pr=Math.max(min,pr*(ms>60?.7:.85));size()}slow=fast=0}else if(slow+fast>=45){if(slow<2&&pr<top&&capUp){pr=Math.min(top,pr*1.1);size()}slow=fast=0}}
+// weak computer: simpler shadows and reflections, but only while something moves. The finished picture stays the same
+let weak=phone
 let capUp=true
 // glow and arrow: move for a few seconds, then rest so the picture can sharpen
 let hintAt=0;const poke=()=>{hintAt=performance.now()}
