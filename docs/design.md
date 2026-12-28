@@ -57,9 +57,13 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
 - The arrow points the way the part really moves on the screen.
 - When nothing moves, the picture sharpens over 64 frames (32 on a phone) with real lens blur.
 
+- On a slow graphics chip the engine waits after every few samples until the chip is done. Without it, too much work
+  piles up: Chrome without a graphics card crashed at full size, now it finishes. Fast cards skip the waiting.
 - Exact mode limits how bright one sample can be. Without it, a lucky mirror ray into a lamp left white dots on thin
   shiny edges. The correction from Blender brings the missing light back.
 
 ## Tried and dropped
+Open Image Denoise in place of OptiX for the key pictures: slower and not closer to a clean picture (3 pictures, 48 to 256 samples).
+
 Path tracer in the browser (three-gpu-pathtracer 0.0.23, same parts, 1280x720, RTX 2080 SUPER while another
 render was running): it finished 1 sample per pixel in 49 seconds. A clean picture needs hundreds.

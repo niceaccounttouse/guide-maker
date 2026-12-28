@@ -1,0 +1,986 @@
+{
+ "title": "Tool cabinet",
+ "units": "cm",
+ "scene": {
+  "blend": "source/scene.blend",
+  "sets": {
+   "routed": 1,
+   "loose": 1
+  },
+  "center": [
+   0,
+   0,
+   8
+  ],
+  "lampDistance": 52
+ },
+ "groups": {
+  "fixed": {
+   "controllers": [
+    "C_cabinet"
+   ]
+  },
+  "routed": {
+   "controllers": [
+    "C_wire"
+   ],
+   "set": "routed"
+  },
+  "loose": {
+   "controllers": [
+    "C_wire"
+   ],
+   "set": "loose"
+  }
+ },
+ "parts": [
+  {
+   "id": "drawer1",
+   "name": "Drawer 1",
+   "controllers": [
+    "C_drawer1"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "drawer2",
+   "name": "Drawer 2",
+   "controllers": [
+    "C_drawer2"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "drawer3",
+   "name": "Drawer 3",
+   "controllers": [
+    "C_drawer3"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "drawer4",
+   "name": "Drawer 4",
+   "controllers": [
+    "C_drawer4"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "drawer5",
+   "name": "Drawer 5",
+   "controllers": [
+    "C_drawer5"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "drawer6",
+   "name": "Drawer 6",
+   "controllers": [
+    "C_drawer6"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 9,
+     "move": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "start": 9,
+   "max": 12,
+   "explode": 9,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    4.0,
+    9
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "tray",
+   "name": "Tray",
+   "controllers": [
+    "C_tray"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 7,
+     "move": [
+      0,
+      0,
+      7
+     ]
+    }
+   ],
+   "start": 7,
+   "max": 10,
+   "explode": 7,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    3.1,
+    7
+   ],
+   "sound": "big"
+  },
+  {
+   "id": "divider",
+   "name": "Divider",
+   "controllers": [
+    "C_divider"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "small"
+  },
+  {
+   "id": "cup",
+   "name": "Pen cup",
+   "controllers": [
+    "C_cup"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 7,
+     "move": [
+      0,
+      0,
+      7
+     ]
+    }
+   ],
+   "start": 7,
+   "max": 10,
+   "explode": 7,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    3.1,
+    7
+   ],
+   "sound": "small"
+  },
+  {
+   "id": "bin",
+   "name": "Long box",
+   "controllers": [
+    "C_bin"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "small"
+  },
+  {
+   "id": "dish",
+   "name": "Round dish",
+   "controllers": [
+    "C_dish"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "small"
+  },
+  {
+   "id": "block",
+   "name": "Bit holder",
+   "controllers": [
+    "C_block"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "small"
+  },
+  {
+   "id": "shelf_left",
+   "name": "Left shelf",
+   "controllers": [
+    "C_shelf_left"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      -6,
+      0,
+      0
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "plug"
+  },
+  {
+   "id": "shelf_right",
+   "name": "Right shelf",
+   "controllers": [
+    "C_shelf_right"
+   ],
+   "path": [
+    {
+     "at": 0,
+     "move": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": 6,
+     "move": [
+      6,
+      0,
+      0
+     ]
+    }
+   ],
+   "start": 6,
+   "max": 9,
+   "explode": 6,
+   "snapAt": 0.4,
+   "touchAt": 0.4,
+   "bakeAt": [
+    0,
+    0.4,
+    1.4,
+    2.7,
+    6
+   ],
+   "sound": "plug"
+  }
+ ],
+ "steps": [
+  {
+   "id": "drawer1",
+   "part": "drawer1",
+   "title": "Slide in drawer 1",
+   "text": "Push it into the bottom left opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -2.2199999999999998,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 34,
+    "up": 26,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -3.4,
+     -4.7,
+     1.85
+    ]
+   }
+  },
+  {
+   "id": "drawer2",
+   "part": "drawer2",
+   "title": "Slide in drawer 2",
+   "text": "Push it into the bottom right opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -0.17999999999999994,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 20,
+    "up": 26,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     3.4,
+     -4.7,
+     1.85
+    ]
+   }
+  },
+  {
+   "id": "drawer3",
+   "part": "drawer3",
+   "title": "Slide in drawer 3",
+   "text": "Push it into the middle left opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -2.2199999999999998,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 34,
+    "up": 24,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -3.4,
+     -4.7,
+     5.25
+    ]
+   }
+  },
+  {
+   "id": "drawer4",
+   "part": "drawer4",
+   "title": "Slide in drawer 4",
+   "text": "Push it into the middle right opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -0.17999999999999994,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 20,
+    "up": 24,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     3.4,
+     -4.7,
+     5.25
+    ]
+   }
+  },
+  {
+   "id": "drawer5",
+   "part": "drawer5",
+   "title": "Slide in drawer 5",
+   "text": "Push it into the top left opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -2.2199999999999998,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 34,
+    "up": 30,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -3.4,
+     -4.7,
+     8.65
+    ]
+   }
+  },
+  {
+   "id": "drawer6",
+   "part": "drawer6",
+   "title": "Slide in drawer 6",
+   "text": "Push it into the top right opening.",
+   "good": "The front is level with the box",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -0.17999999999999994,
+     -3.5,
+     5
+    ],
+    "distance": 72,
+    "around": 20,
+    "up": 30,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     3.4,
+     -4.7,
+     8.65
+    ]
+   }
+  },
+  {
+   "id": "tray",
+   "part": "tray",
+   "title": "Put the tray on",
+   "text": "Lower it onto the cabinet.",
+   "good": "The edges line up",
+   "bad": "It hangs over one side",
+   "show": "routed",
+   "seconds": 2.4,
+   "camera": {
+    "target": [
+     0,
+     0,
+     10
+    ],
+    "distance": 72,
+    "around": -22,
+    "up": 20,
+    "lens": 52
+   },
+   "arrow": {
+    "at": [
+     0,
+     -4.3,
+     13.2
+    ]
+   }
+  },
+  {
+   "id": "divider",
+   "part": "divider",
+   "title": "Put the divider in",
+   "text": "Lower it into the tray.",
+   "good": "It lies flat",
+   "bad": "It sticks out",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     0,
+     0,
+     11.5
+    ],
+    "distance": 60,
+    "around": 20,
+    "up": 34,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -1.1,
+     0,
+     12.9
+    ]
+   }
+  },
+  {
+   "id": "cup",
+   "part": "cup",
+   "title": "Put the pen cup in",
+   "text": "It goes in the big left space.",
+   "good": "It stands straight",
+   "bad": "It rocks",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -1,
+     0,
+     13
+    ],
+    "distance": 66,
+    "around": -16,
+    "up": 24,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -3.9,
+     0,
+     17.7
+    ]
+   }
+  },
+  {
+   "id": "bin",
+   "part": "bin",
+   "title": "Put the long box in",
+   "text": "It goes in the front right space.",
+   "good": "It lies flat",
+   "bad": "It sits on the divider",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     1,
+     0,
+     12
+    ],
+    "distance": 58,
+    "around": 24,
+    "up": 34,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     2.8,
+     -2.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "id": "dish",
+   "part": "dish",
+   "title": "Put the round dish in",
+   "text": "It goes behind the long box.",
+   "good": "It lies flat",
+   "bad": "It sits on the divider",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     1,
+     0,
+     12.5
+    ],
+    "distance": 58,
+    "around": 14,
+    "up": 38,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     1.1,
+     2.1,
+     12.4
+    ]
+   }
+  },
+  {
+   "id": "block",
+   "part": "block",
+   "title": "Put the bit holder in",
+   "text": "It goes in the last space, next to the dish.",
+   "good": "It lies flat",
+   "bad": "It sits on the dish",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     1,
+     0,
+     12.5
+    ],
+    "distance": 58,
+    "around": 30,
+    "up": 36,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     4.7,
+     2.1,
+     13.7
+    ]
+   }
+  },
+  {
+   "id": "shelf_left",
+   "part": "shelf_left",
+   "title": "Push on the left shelf",
+   "text": "Its 2 pins go into the 2 holes.",
+   "good": "No gap at the wall",
+   "bad": "One pin is not in",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     -5.5,
+     0,
+     7
+    ],
+    "distance": 74,
+    "around": -42,
+    "up": 22,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     -9.8,
+     0,
+     6.2
+    ]
+   }
+  },
+  {
+   "id": "shelf_right",
+   "part": "shelf_right",
+   "title": "Push on the right shelf",
+   "text": "Its 2 pins go into the 2 holes.",
+   "good": "No gap at the wall",
+   "bad": "One pin is not in",
+   "show": "routed",
+   "seconds": 2.2,
+   "camera": {
+    "target": [
+     2,
+     0,
+     7
+    ],
+    "distance": 74,
+    "around": 32,
+    "up": 22,
+    "lens": 54
+   },
+   "arrow": {
+    "at": [
+     9.8,
+     0,
+     6.2
+    ]
+   }
+  }
+ ],
+ "try": {
+  "show": "routed",
+  "camera": {
+   "target": [
+    0,
+    0,
+    9
+   ],
+   "distance": 92,
+   "around": 4,
+   "up": 22,
+   "lens": 50
+  }
+ },
+ "end": {
+  "target": [
+   -1.5,
+   0,
+   8
+  ],
+  "distance": 78
+ }
+}

@@ -3,6 +3,7 @@ build/*
 !build/gps-box/
 !build/night-light/
 !build/desk-box/
+!build/tool-cabinet/
 build/*/*
 !build/*/bake.blend
 !build/*/geo.json

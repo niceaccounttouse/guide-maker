@@ -9,7 +9,7 @@ for i in bpy.data.images:      # the room picture comes with Blender: find it ag
     q=os.path.join(bpy.utils.resource_path('LOCAL'),'datafiles','studiolights','world',i.filepath.replace('\\','/').split('/')[-1])
     if not os.path.exists(q): sys.exit('MISSING PICTURE '+i.filepath+' - the light would be wrong, so nothing was drawn')
     i.filepath=q; i.reload(); print('FOUND',q)
-cy.samples=int(A[3]); cy.use_denoising=True; sc.render.resolution_percentage=int(A[5]); sc.render.use_motion_blur=False; sc.render.use_persistent_data=True
+cy.samples=int(A[3]); cy.use_denoising=True; sc.render.resolution_percentage=int(A[5]) if A[5]!='auto' else 100; sc.render.use_motion_blur=False; sc.render.use_persistent_data=True
 def card():        # the fastest graphics card Blender can use, or none
     p=bpy.context.preferences.addons['cycles'].preferences
     for t in('OPTIX','CUDA','HIP','ONEAPI'):
@@ -23,6 +23,11 @@ if T:
     cy.device='GPU'
     if T!='OPTIX': cy.denoiser='OPENIMAGEDENOISE'
 else: cy.device='CPU'; cy.denoiser='OPENIMAGEDENOISE'; sc.render.threads_mode='FIXED'; sc.render.threads=max(1,(os.cpu_count() or 4)-1)
+if A[5]=='auto' and not T: sc.render.resolution_percentage=50      # laptop.mjs: a short test on the processor
+print('USES',T or 'CPU',sc.render.resolution_percentage,flush=True)
+D=os.environ.get('DENOISE')      # OPTIX, OPENIMAGEDENOISE or NONE, to compare them
+if D: cy.use_denoising=D!='NONE'
+if D and D!='NONE': cy.denoiser=D
 MV={p['id']:p for p in G['parts']}; cd=bpy.data.cameras.new('ref'); c=bpy.data.objects.new('ref',cd); sc.collection.objects.link(c); sc.camera=c; cd.clip_end=2000; cd.dof.use_dof=True; cd.dof.aperture_fstop=.11
 R=[o for o in sc.objects if o.name.startswith('R|')]
 FX=[]      # parts that bend while something snaps on: bend them by the same amount as the engine does
