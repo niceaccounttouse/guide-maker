@@ -41,6 +41,10 @@ uniform vec3 uJ;
 vec3 scatter(vec3 N,vec3 V,vec3 Ng,float ro,vec3 R){ vec2 g=floor(gl_FragCoord.xy); float n1=fract(52.9829189*fract(dot(g,vec2(.06711056,.00583715)))),n2=fract(52.9829189*fract(dot(g+vec2(47.,17.),vec2(.00583715,.06711056)))); vec2 u=fract(vec2(n1,n2)+uJ.xy);
   float a=max(ro*ro,.0004); vec3 T=normalize(abs(N.z)<.9?cross(N,vec3(0.,0.,1.)):cross(N,vec3(1.,0.,0.))),B=cross(N,T),v=vec3(dot(V,T),dot(V,B),max(dot(V,N),.02)); vec3 w=normalize(vec3(a*v.xy,v.z)); float z=(1.-u.y)*(1.+w.z)-w.z,q=sqrt(max(0.,1.-z*z)),f=6.2831853*u.x; vec3 h=vec3(q*cos(f),q*sin(f),z)+w; h=normalize(vec3(a*h.xy,max(h.z,1e-4)));
   vec3 d=reflect(-V,T*h.x+B*h.y+N*h.z); return dot(d,Ng)>.01?d:R; }
+// the mirror ray missed this lamp: take a random spot on it, where the shine is strong more often. Always taking the nearest edge gave sharp lines in soft shine. Not in exact mode: Blender's correction already does this there
+vec2 onLamp(vec3 N,vec3 V,vec3 p,vec3 X,vec3 Y,vec3 D,float ro,float s){ vec2 g=floor(gl_FragCoord.xy)+s*vec2(23.,41.),u=vec2(fract(52.9829189*fract(dot(g,vec2(.06711056,.00583715)))),fract(52.9829189*fract(dot(g+vec2(31.,67.),vec2(.00583715,.06711056)))))+uJ.xy,e=vec2(0.); float a=max(ro*ro,.02),a2=a*a,W=0.,z=fract(u.x*7.13+u.y*3.71);
+  for(int k=0;k<4;k++){ vec2 c=fract(u+float(k)*vec2(.7548776662,.5698402910))*2.-1.; vec3 q=p+X*c.x+Y*c.y; float l2=dot(q,q); vec3 L=q*inversesqrt(l2); float nl=dot(N,L); if(nl<=0.) continue; float nh=max(dot(N,normalize(L+V)),0.),t=nh*nh*(a2-1.)+1.,w=nl/(nl+a)*max(-dot(L,D),0.)/(l2*t*t); W+=w; float r=w/max(W,1e-20); if(z<r){ e=c; z/=r; } else z=(z-r)/(1.-r); }
+  return e; }
 vec3 shade(vec3 P,vec3 Ng,vec3 N,vec3 V,vec3 alb,float ro,float metal,float coat,vec3 E,float sk){
   vec3 ig=irr(Ng),lg=lampsOn(Ng),bg=max(ig-lg,.02); float ll=lum(lg),ao=clamp(lum(E)/max(lum(ig),1e-3),0.,1.),lit=smoothstep(.1,.75,(lum(E)-.7*lum(bg))/max(ll,.05)); // lit: guess if this spot sees the bulbs
   vec3 ln=lampsOn(N); E*=clamp((max(irr(N)-ln,.02)+ln*lit+.02)/(bg+lg*lit+.02),.35,2.5); E+=uBoost*irr(N);
@@ -51,7 +55,7 @@ vec3 shade(vec3 P,vec3 Ng,vec3 N,vec3 V,vec3 alb,float ro,float metal,float coat
   for(int r=0;r<1+NL+NA;r++){ vec3 d=Q,k=s,kc=vec3(fc); float w=tn; // one loop for every ray: the reflection, the bulbs, the soft lamps
     if(r==0){ k=s*env(Rn,ro); if(ct) kc=fc*env(Rn,.05); }
     else if(r<=NL){ d=LD[r-1]; float vh=pow(1.-max(dot(V,normalize(d+V)),0.),5.); k=LP[r-1]*(F0+(1.-F0)*vh)*bulb(N,V,d,ro); kc=ct?LP[r-1]*(.04+.96*vh)*bulb(N,V,d,.08)*coat:vec3(0.); w=.024; }
-    else { int i=r-1-NL; vec3 p=AC[i]-P; if(dot(AD[i],p)>=0.) continue; k=AL[i]*F*rect(M,p,AX[i],AY[i]); kc=ct?AL[i]*Fc*rect(Mc,p,AX[i],AY[i]):vec3(0.); float den=dot(Q,AD[i]); vec3 q=den<-.05?Q*(dot(p,AD[i])/den)-p:Q*length(p)-p; d=normalize(p+AX[i]*clamp(dot(q,AX[i])/dot(AX[i],AX[i]),-1.,1.)+AY[i]*clamp(dot(q,AY[i])/dot(AY[i],AY[i]),-1.,1.)); }
+    else { int i=r-1-NL; vec3 p=AC[i]-P; if(dot(AD[i],p)>=0.) continue; k=AL[i]*F*rect(M,p,AX[i],AY[i]); kc=ct?AL[i]*Fc*rect(Mc,p,AX[i],AY[i]):vec3(0.); float den=dot(Q,AD[i]); vec3 q=den<-.05?Q*(dot(p,AD[i])/den)-p:Q*length(p)-p; vec2 e=vec2(dot(q,AX[i])/dot(AX[i],AX[i]),dot(q,AY[i])/dot(AY[i],AY[i])); if(uJ.z>1.5&&tr&&!ct&&(den>=-.05||max(abs(e.x),abs(e.y))>1.)) e=onLamp(N,V,p,AX[i],AY[i],AD[i],ro,float(i)); d=normalize(p+AX[i]*clamp(e.x,-1.,1.)+AY[i]*clamp(e.y,-1.,1.)); }
     vec3 kk=k+kc; if(r>0&&max(kk.x,max(kk.y,kk.z))<.0015) continue;
     vec4 h=vec4(0.,0.,0.,r>0&&r<=NL?lit:so); if(tr){ if(r>0&&dot(d,Ng)<=0.) continue; h=seen(S,d,w); }
     spec+=k*h.a; top+=kc*h.a; if(r==0&&tr){ spec+=s*h.rgb*(1.-h.a); top+=fc*h.rgb*(1.-h.a); } }
