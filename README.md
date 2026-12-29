@@ -24,9 +24,9 @@ Same video, same PC (RTX 2080 SUPER), 1920x1080, 30 pictures per second. Blender
 | GPS box, 32 s | 45 minutes | 2 hours 38 minutes |
 | Night light, 32 s | 42 minutes | about 2 hours 33 minutes (estimate from 27 pictures) |
 | Desk box, 39 s | 51 minutes | about 3 hours 8 minutes (estimate from 33 pictures) |
-| Tool cabinet, 1 min 54 s | 2 hours 21 minutes | about 9 and a half hours (estimate from 34 pictures) |
+| Tool cabinet, 1 min 54 s | 2 hours 21 minutes | 9 hours 28 minutes |
 
-That is about 3.5 to 4 times faster. On average the engine's pictures are also a little closer to a very clean Blender picture (1024 samples) than Blender at 96 samples. One exception: on the night light, stronger wrong spots are a little more common than in Blender while a part moves or rests. They cover about 0.01% of the picture. The same is true for the tool cabinet: 0.020%, Blender 0.016%.
+That is about 3.5 to 4 times faster. On average the engine's pictures are also a little closer to a very clean Blender picture (1024 samples) than Blender at 96 samples. One exception: on the night light, stronger wrong spots are a little more common than in Blender while a part moves or rests. They cover about 0.01% of the picture. The same is true for the tool cabinet: 0.020%, Blender 0.016%. In the finished videos of the tool cabinet this difference is gone: both are equally close to the clean picture. All 3423 pictures of both videos were also compared with each other. Outside the fades between steps, 0.02% of the picture differs in a way you could notice. During the half-second fades they differ more, because the engine mixes light and the Blender video mixes finished pictures. The Blender video has no red arrow. Known mistake in quick videos (not in exact ones): the shadow on the wood left of the GPS box is cut off by a straight line.
 The finished GPS video files were compared too, at 38 moments: this engine's file was closer to the clean picture at all 38. The arrow, the text card and the crossfades were left out.
 The time to make a new model ready is not in the table: about 8 minutes, 24 minutes for the tool cabinet.
 Run the race yourself: `node full.mjs gps-box 120 blender.mp4`, then `node tests/side.mjs mine.mp4 "Engine" blender.mp4 "Blender" both.mp4`.
