@@ -1,6 +1,6 @@
 # Start here
 
-1. Get this folder on your computer: `gh repo clone guide-maker C:/guide-maker`, or the green Code button, then Download ZIP.
+1. Get this folder on your computer: `gh repo clone niceaccounttouse/guide-maker C:/guide-maker`, or the green Code button, then Download ZIP.
 2. Open Claude Code and choose the `guide-maker` folder.
 3. Paste prompt 1 from `PROMPTS.md`. Claude checks what is missing and sets it up with you.
 
