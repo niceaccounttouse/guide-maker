@@ -28,7 +28,8 @@ Talk to the user in plain, friendly English with short sentences. Say honestly w
 | A quick video | "Make video" in the guide, or `PRJ=<name> node tests/video.mjs <seconds, 0 = normal> 24 out.mp4` | no |
 | An exact video (the normal choice) | `node exact.mjs <name> <seconds> out.mp4` | yes |
 | A bit cleaner, at least 1.6 times slower | `MOVE=.3 node exact.mjs <name> <seconds> out.mp4 4 384 64` | yes |
-| Light, for laptops: half the Blender time | `node exact.mjs <name> <seconds> out.mp4 4 128` | yes |
+| Small, for laptops: about an eighth of the Blender time, a little less exact on thin edges | `node exact.mjs <name> <seconds> out.mp4 small` | yes |
+| Light: half the Blender time | `node exact.mjs <name> <seconds> out.mp4 4 128` | yes |
 | Is this computer fast enough? | `node laptop.mjs <name> <seconds>` | yes |
 | Faster, less exact than Blender at 96 samples | `MOVE=.6 node exact.mjs <name> <seconds> out.mp4 4 128 64` | yes |
 | A race against Blender | `node full.mjs <name> <seconds> blender.mp4`, then `tests/side.mjs`. Takes hours. Run the same command again to go on after a stop | yes |
@@ -39,14 +40,14 @@ Talk to the user in plain, friendly English with short sentences. Say honestly w
 
 ## Speed: measure, do not guess
 The length: `<seconds>` is the longest the user wants. A video is never filled up with waiting. Each step takes about 7.5 seconds at the slowest, so 3 steps give about 32 seconds and 4 steps about 39. A real 2-minute video needs about 14 steps. Tell the user this when they ask for a length.
-Measured on an RTX 2080 SUPER at 1080p: GPS box (32 s) 45 minutes, night light (32 s) 42 minutes, desk box (39 s) 51 minutes, tool cabinet (114 s, 582 keys) 2 hours 21 minutes. On the processor only (i9-9900, estimates) the GPS box at normal speed (23 s) takes about 14.5 hours, light about 7.5 hours. On a real laptop without a graphics card for Blender (i5-8365U, Intel UHD 620) an exact video is not practical: the same 23 s takes about 51 hours, light about 29 hours (estimates). There, make a quick video: 16 minutes (measured, 24 mixed pictures). Blender drawing every picture of the GPS box video took 2 hours 38 minutes, so the engine is about 3.5 times faster. Tool cabinet: 9 hours 28 minutes with Blender alone (really drawn), so 4 times faster.
+Measured on an RTX 2080 SUPER at 1080p: GPS box (32 s) 45 minutes, night light (32 s) 42 minutes, desk box (39 s) 51 minutes, tool cabinet (114 s, 582 keys) 2 hours 21 minutes. On the processor only (i9-9900, estimates) the GPS box at normal speed (23 s) takes about 15 hours, light about 8 hours, small about 1.9 hours (Blender alone 41 hours). On a real laptop without a graphics card for Blender (i5-8365U, Intel UHD 620) the same 23 s takes about 51 hours, light about 29 hours, small about 7 to 8 hours, so one night (estimates). There, use `small`, or make a quick video: 16 minutes (measured, 24 mixed pictures). Blender drawing every picture of the GPS box video took 2 hours 38 minutes, so the engine is about 3.5 times faster. Tool cabinet: 9 hours 28 minutes with Blender alone (really drawn), so 4 times faster.
 Most of the time is Blender drawing 170 to 210 key pictures, so a weaker card needs more time in proportion. Before a long run:
-1. Run `node laptop.mjs <name> <seconds>` in the background. It works on every computer, not only laptops. It draws a few pictures and prints the time for Blender alone, the normal setting and the light setting. `DEVICE=cpu` in front tests Blender on the processor only.
-2. Tell the user the times and ask if they want normal or light. Light was scored on the desk box: about as exact as Blender at 96 samples, but a little worse while parts move. The `MOVE=.6` one takes about 20 minutes for the GPS box, with more noise and more wrong spots than Blender at 96 samples.
+1. Run `node laptop.mjs <name> <seconds>` in the background. It works on every computer, not only laptops. It draws a few pictures and prints the time for Blender alone, the normal, light and small settings. `DEVICE=cpu` in front tests Blender on the processor only.
+2. Tell the user the times and ask if they want normal, light or small. Light was scored on the desk box: about as exact as Blender at 96 samples, but a little worse while parts move. Small was scored on all four projects: clearly wrong spots cover about 0.07% of the picture, mostly thin edges, 0.18% on the tool cabinet (Blender at 96 samples 0.01 to 0.02%, quick video 4%). The `MOVE=.6` one takes about 20 minutes for the GPS box, with more noise and more wrong spots than Blender at 96 samples.
 Run long jobs in the background. Do not start two jobs that use the graphics card at once.
-If a run stopped halfway, run the same command with `KEEP=1` in front: finished key pictures are used again. Never use `KEEP=1` after the model, camera, times, steps or samples changed.
+If a run stopped halfway, run the same command with `KEEP=1` in front: finished key pictures are used again. With `small`, write `small` again. Never use `KEEP=1` after the model, camera, times, steps or samples changed.
 On a laptop: ask the user to plug in the charger and turn off sleep before a long run. Do not change these settings yourself.
-If even light takes too long: use the guide's own video maker, or draw exact videos on a stronger PC.
+If even small takes too long: use the guide's own video maker, or draw exact videos on a stronger PC.
 
 One picture: write a file named `keys1.json` with `{"views":[ one view from tests/worst-night-light.json ]}`, then
 `time "$(node find.mjs blender)" -b build/night-light/bake.blend -P blender/reference.py -- projects/night-light build/keys1.json build/onepic 256 gpu 100`
@@ -80,7 +81,7 @@ steps.json:
 - One room, one set of lamps. Other rooms were never tried.
 - See-through and glowing parts are not supported well.
 - The average difference from a perfect picture is smaller than Blender at 96 samples on all four models, and wrong spots are rarer or equal. Exceptions: on the tool cabinet stronger wrong spots cover 0.020%, Blender 0.016%. On the night light the stronger wrong spots are a little more common while a part moves or rests (0.009 to 0.013% of the picture, Blender 0.008%), mostly in narrow gaps. These scores leave out the arrow and the text card. A thin, very bright reflection can look slightly uneven up close. Look at frames with a moving part before you hand over a video: `node tests/frames.mjs out.mp4 build/shots/f_ 5 10 20`.
-- Tested on Windows with an NVIDIA card. The processor only (`DEVICE=cpu`) and Chrome without a graphics card (`SOFTWARE=1`, very slow) were tried on that PC and work. AMD and Intel cards and a real laptop were not tested. A real Android phone was not tested.
+- Tested on Windows with an NVIDIA card. The processor only (`DEVICE=cpu`) and Chrome without a graphics card (`SOFTWARE=1`, very slow) were tried on that PC and work. On one real laptop (Intel UHD 620) the guide, quick videos and the speed test were tried and work; an exact video was never made there. AMD cards were not tested. A real Android phone was not tested.
 
 ## Rules
 - Do not say it is better than Blender without a comparison for that model.

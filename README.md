@@ -14,7 +14,7 @@ This is a test version. It has four projects: the GPS charging box (3 steps), a 
 
 - Make a video with Blender's exact look (needs Blender on this PC): `node exact.mjs gps-box 120 my-video.mp4`.
   120 is the longest you want, in seconds. Use 0 for the normal speed. The video is never filled up with waiting: 3 steps give about 32 seconds, 4 steps about 39, 14 steps about 114.
-  Blender draws 170 to 210 key pictures (582 for the 2-minute video), the engine makes all the others from them. Light, for laptops: put `4 128` at the end, half the Blender time. Slower and a bit cleaner: put `MOVE=.3` in front and `4 384 64` at the end. Faster and less exact: `MOVE=.6` in front and `4 128 64` at the end.
+  Blender draws 170 to 210 key pictures (582 for the 2-minute video), the engine makes all the others from them. Small, for laptops: put `small` at the end (`node exact.mjs gps-box 0 my-video.mp4 small`). Blender draws the key pictures at half size and the engine adds the sharp details, so Blender needs about an eighth of the time. Light: put `4 128` at the end, half the Blender time. Slower and a bit cleaner: put `MOVE=.3` in front and `4 384 64` at the end. Faster and less exact: `MOVE=.6` in front and `4 128 64` at the end.
 
 ## The race against Blender
 Same video, same PC (RTX 2080 SUPER), 1920x1080, 30 pictures per second. Blender uses 96 samples and its own motion blur.
@@ -38,13 +38,16 @@ Measured on this PC with Blender on the processor only, like a computer without 
 
 | | Time | Faster than Blender alone |
 |---|---|---|
-| Blender draws every picture | 39 hours | |
-| This engine, normal | 14 and a half hours | 2.7 times |
-| This engine, light (`4 128`) | 7 and a half hours | 5.3 times |
+| Blender draws every picture | 41 hours | |
+| This engine, normal | 15 hours | 2.7 times |
+| This engine, light (`4 128`) | 8 hours | 5 times |
+| This engine, small (`small`) | 1.9 hours | 21 times |
 
+- "Small" was compared with very clean pictures at 131 moments of all four projects, fades left out. Spots that are clearly wrong cover about 0.07% of the picture, mostly thin edges (tool cabinet: 0.18%). Blender at 96 samples: 0.01 to 0.02%. A quick video without Blender: about 4%. So it is close to Blender, but not as exact as normal or light.
+- On the strong PC with its graphics card, `small` made the 23 s video in 8 minutes.
 - "Light" was compared with very clean pictures on the desk box: about as close as Blender at 96 samples, a little worse while a part moves.
 - Without Blender, "Make video" in the guide is much faster. The look is close, but less exact.
-- In this test the engine's own part still ran on a strong graphics card. On a real laptop (Dell Latitude 5400, i5-8365U, Intel UHD 620) the same 23 s video would take about 122 hours with Blender alone, 51 hours normal and 29 hours light (estimates). A quick video without Blender took 16 minutes there (measured). Drawing without any graphics card was tried too: it works, but very slowly.
+- In this test the engine's own part still ran on a strong graphics card. On a real laptop (Dell Latitude 5400, i5-8365U, Intel UHD 620) the same 23 s video would take about 122 hours with Blender alone, 51 hours normal, 29 hours light and about 7 to 8 hours small (estimates, small worked out from the test above). A quick video without Blender took 16 minutes there (measured). Drawing without any graphics card was tried too: it works, but very slowly.
 - Plug in the charger and turn off sleep. Stopped halfway? Put `KEEP=1` in front of the same command.
 
 ## Make it again
@@ -66,6 +69,8 @@ PRJ=night-light node tests/any.mjs   # any project: drag every part home, then S
 node tests/speed.mjs    # pictures per second
 python tests/quality.py  # how far from a very clean Blender picture (first: node tests/exact.mjs)
 node tests/film_ui.mjs   # the Make video panel
+node tests/flicker.mjs   # slow computer: no black pictures while moving (PRJ=... for another project)
+node tests/sharp.mjs     # slow computer: fully sharp again after moving
 node tests/compare.mjs  # same views as Blender, then: python tests/sheet.py
 ```
 

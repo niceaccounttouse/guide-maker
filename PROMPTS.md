@@ -9,7 +9,7 @@ Use the guide-maker skill. Set up everything on this laptop so the engine works.
 
 ## 2. Make a video
 ```
-Use the guide-maker skill. Make an exact video of the night-light project, with slow moves (120). First run node laptop.mjs night-light 120 and tell me how long it will take, normal and light. When it is done, check the frames and show me.
+Use the guide-maker skill. Make an exact video of the night-light project, with slow moves (120). First run node laptop.mjs night-light 120 and tell me how long it will take, normal, light and small, and ask me which one to use. When it is done, check the frames and show me.
 ```
 
 ## 3. Make a quick video

@@ -28,7 +28,11 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
 - Crash test: worked out before, not live. `blender/collide.mjs` tries every place of the parts on a 1 mm grid with
   the real triangles (three-mesh-bvh) and saves a small stop map. The viewer walks in 1 mm steps and stops at
   the last free place. Overlaps up to 0.2 mm count as touching, because printed parts touch at home.
-- There are no live shadows. All shadows are in the baked light, blended between the baked distances.
+- Shadows are in the baked light, blended between the baked distances. One exception: a part that is pulled away from its
+  place while other parts are there too ("Explode"). The saved shadows of the others do not fit there, so the viewer looks
+  in seven wide directions through the distance maps of the other parts. Parts that moved together keep their saved shadows,
+  except where it was dark inside the model. Where the light without a part is almost black, light/light is only storage
+  noise and is not used (14 parts multiplied it into coloured blotches).
 - The bake noise is cleaned with Open Image Denoise inside Blender (`blender/denoise.py`).
 - Three big soft lamps are reflected from their true place and size (linearly transformed cosines), two small bulbs
   as points. The rest of the room comes from the 360 picture.
@@ -61,6 +65,12 @@ Parts never pass through each other. Clicks happen when the part arrives. Open l
   piles up: Chrome without a graphics card crashed at full size, now it finishes. Fast cards skip the waiting.
 - Exact mode limits how bright one sample can be. Without it, a lucky mirror ray into a lamp left white dots on thin
   shiny edges. The correction from Blender brings the missing light back.
+
+- Small key pictures (`exact.mjs ... small`, half size): the engine draws the same key picture in the same small size and in
+  full size. The difference to Blender comes from the small pair and is spread over the full picture, but only between spots
+  with the same depth and the same colour. Sharp details are the engine's own.
+- A slow computer gets a less sharp picture only while something moves. After a quarter of a second of rest it goes back to
+  full size (phones keep one size).
 
 ## Tried and dropped
 Open Image Denoise in place of OptiX for the key pictures: slower and not closer to a clean picture (3 pictures, 48 to 256 samples).

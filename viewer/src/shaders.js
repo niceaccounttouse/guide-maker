@@ -2,13 +2,14 @@
 export const common=(NM,LV,LA=[],AR=[])=>/* glsl */`
 precision highp float; precision highp sampler2DArray; precision highp sampler3D;
 #define NM ${NM}
-uniform sampler2DArray uLight,uEnv; uniform float uRange,uBase,uBoost; uniform vec4 uMv[NM]; uniform float uRef[NM]; uniform int uOwn; uniform vec3 uEye,uFwd;
+uniform sampler2DArray uLight,uEnv; uniform float uRange,uBase,uBoost; uniform vec4 uMv[NM]; uniform float uRef[NM],uHome[NM]; uniform vec4 uVo[NM+1]; uniform int uOwn; uniform vec3 uEye,uFwd;
 const float RO[${LV.length}]=float[${LV.length}](${LV.map(x=>x.toFixed(3)).join()});
 vec3 sq(vec3 c){return c*c*uRange;}
-vec3 lightAt(sampler2DArray t,vec2 uv,int own){ // light now = own light x (light with part / light without it) for every later part
+float lost=0.,dark=0.; // how much the saved shadows of the other parts do not fit here, because this part is pulled away from its place
+vec3 lightAt(sampler2DArray t,vec2 uv,int own,float away){ // light now = own light x (light with part / light without it) for every later part
   vec3 E=own<0?sq(texture(t,vec3(uv,uBase)).rgb):vec3(0.);
-  for(int j=0;j<NM;j++){ if(j<own||uMv[j].w<=0.) continue; vec4 m=uMv[j]; vec3 a=mix(sq(texture(t,vec3(uv,m.x)).rgb),sq(texture(t,vec3(uv,m.y)).rgb),m.z);
-    if(j==own) E=a; else E*=mix(vec3(1.),clamp((a+.006)/(sq(texture(t,vec3(uv,uRef[j])).rgb)+.006),0.,4.),m.w); }
+  for(int j=0;j<NM;j++){ if(j<own||uMv[j].w<=0.) continue; vec4 m=uMv[j]; float far=away; if(j!=own&&away>0.){ float r=smoothstep(.1,.5,distance(uVo[own+1].xyz,uVo[j+1].xyz)); /* moved together: as if both were at home */ if(r<.5) m.xy=vec2(uHome[j]); far*=r; } vec3 a=mix(sq(texture(t,vec3(uv,m.x)).rgb),sq(texture(t,vec3(uv,m.y)).rgb),m.z);
+    if(j==own) E=a; else { vec3 b=sq(texture(t,vec3(uv,uRef[j])).rgb); /* almost black without the part: the ratio would be mostly storage noise, and many parts multiply it */ float l=dot(b,vec3(.2126,.7152,.0722)),k=smoothstep(.03,.2,l)*(1.-far); lost=max(lost,(1.-k)*far*m.w); if(j!=own) dark=max(dark,(1.-smoothstep(.03,.2,l))*(away-far)*m.w) /* moved together, but inside the model there was no light to compare: look live too */; E*=mix(vec3(1.),clamp((a+.006)/(b+.006),0.,4.),m.w*k); } }
   return E; }
 vec2 sph(vec3 d){return vec2(.5+atan(d.x,d.y)/6.2831853,.5+asin(clamp(d.z,-1.,1.))/3.14159265);}
 bool farRay=false; // this ray goes past the table and the wall into the far room: use the room picture without them, for mirrors
@@ -23,11 +24,13 @@ float hitT(vec3 P,vec3 d){ float t=1e9; if(d.z<-1e-4){ float k=-P.z/d.z; vec2 h=
 vec3 near(vec3 P,vec3 d){ // the 360 picture was taken at uCen: the table and the wall are close, so find the true spot there. The room behind them is far away
   float t=hitT(P,d); farRay=t>1e8&&(d.y<.2||hitT(uCen,d)<1e8); return t<1e8?normalize(P+d*t-uCen):d; }
 // live reflections of the parts: walk along a ray through the parts' distance maps. A wide cone gives a soft result for rough plastic
-const int NV=${NM+1}; uniform vec4 uVo[NV]; uniform vec4 uVs[NV]; uniform vec3 uVm[NV],uVt; uniform float uVk[NV],uTr; uniform int uVn; uniform sampler3D uV; bool traceOn=true;
+const int NV=${NM+1}; uniform vec4 uVs[NV]; uniform vec3 uVm[NV],uVt; uniform float uVk[NV],uTr; uniform int uVn; uniform sampler3D uV; bool traceOn=true; int noV=-1;
 vec4 seen(vec3 P,vec3 d,float tn){ vec4 h=vec4(0.,0.,0.,1.); vec3 iv=1./(d+vec3(equal(d,vec3(0.)))*1e-6);
-  for(int i=0;i<NV;i++){ if(uVo[i].w<.5) continue; float vk=uVk[i]; vec3 q=P-uVo[i].xyz-uVm[i],a=-q*iv,b=(uVs[i].xyz*vk-q)*iv,lo=min(a,b),hi=max(a,b); float t=max(max(lo.x,max(lo.y,lo.z)),.12),t1=min(hi.x,min(hi.y,hi.z));
+  for(int i=0;i<NV;i++){ if(uVo[i].w<.5||noV>=0&&(i==0||i==noV||dark<.5&&distance(uVo[i].xyz,uVo[noV].xyz)<.3)) continue; float vk=uVk[i]; vec3 q=P-uVo[i].xyz-uVm[i],a=-q*iv,b=(uVs[i].xyz*vk-q)*iv,lo=min(a,b),hi=max(a,b); float t=max(max(lo.x,max(lo.y,lo.z)),.12),t1=min(hi.x,min(hi.y,hi.z));
     for(int k=0;k<uVn;k++){ if(t>=t1) break; vec3 c=clamp((q+d*t)/vk,vec3(.5),uVs[i].xyz-.5); c.z+=uVs[i].w; vec4 s=textureLod(uV,c/uVt,0.); float D=s.a*1.6,v=clamp((D-.075)/(tn*t*.3+.03),0.,1.); if(v<h.a) h=vec4(s.rgb*s.rgb*2.,v); if(v<=0.) break; t+=max(D*.85,.07); } if(h.a<=0.) break; }
   return h; }
+// how much of the light from above and around reaches this spot past the other moving parts: seven wide looks
+float open(vec3 P,vec3 N,int own){ noV=own; vec3 T=normalize(abs(N.z)<.9?cross(N,vec3(0.,0.,1.)):cross(N,vec3(1.,0.,0.))),B=cross(N,T); float s=0.,w=0.; for(int i=0;i<7;i++){ float a=float(i)*1.0472,c=i==0?1.:.55; vec3 d=i==0?N:N*c+(T*cos(a)+B*sin(a))*.835; float k=c*(i==0?.6:1.)*lum(env(d,.6)); s+=k*seen(P,d,.45).a; w+=k; } noV=-1; return s/max(w,1e-5); }
 // soft lamps, from their true place and size (linearly transformed cosines, Heitz et al. 2016)
 uniform sampler2D uL1,uL2;
 ${(()=>{const v=a=>`vec3(${a.map(x=>x.toFixed(4))})`,A=(n,l)=>`const vec3 ${n}[${Math.max(1,l.length)}]=vec3[${Math.max(1,l.length)}](${(l.length?l:[[0,0,0]]).map(v)});`,c=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],R=AR.map(l=>{const n=c(l.x,l.y);return n[0]*l.dir[0]+n[1]*l.dir[1]+n[2]*l.dir[2]>0?l:{...l,x:l.y,y:l.x}});return `const int NA=${AR.length},NL=${LA.length};`+A('AC',R.map(l=>l.pos))+A('AX',R.map(l=>l.x))+A('AY',R.map(l=>l.y))+A('AD',R.map(l=>l.dir))+A('AL',R.map(l=>l.light))+A('LD',LA.map(l=>l.dir))+A('LP',LA.map(l=>l.power))})()}
@@ -81,7 +84,7 @@ void main(){
     float fw=max(length(vec2(dFdx(ph),dFdy(ph)))/per,1e-4),k=1.-smoothstep(.22,.6,fw),x=ph*3.14159265/per,sl=.011*am*3.14159265/per; float g=cos(x)*sign(sin(x))*sl*st;
     vec3 wd=normalize(transpose(M)*dir); wd-=N*dot(wd,N); N=normalize(N-wd*g*k); float a=ro*ro; a=sqrt(a*a+(1.-k)*st*st*sl*sl*.35); ro=sqrt(min(a,1.));
   }
-  vec3 E=lightAt(uLight,vUv,uOwn),c=shade(vP,Ng,N,V,col,ro,uMetal,uCoat,E,1.);
+  float away=uOwn<0||uCut>.5?0.:smoothstep(.3,1.5,length(uVo[uOwn+1].xyz)); vec3 E=lightAt(uLight,vUv,uOwn,away); lost=max(lost,dark); if(lost>.01) E*=mix(1.,open(vP+Ng*.14,Ng,uOwn+1),lost); vec3 c=shade(vP,Ng,N,V,col,ro,uMetal,uCoat,E,1.);
   float f=pow(1.-clamp(dot(Ng,V),0.,1.),2.); c=c*(1.+.28*uGlow)+uGlowC*uGlow*(.012+.55*f*f); o=vec4(c,z); }`
 export const flatV=/* glsl */`in vec2 luv; in vec3 tint; out vec2 vUv; out vec3 vP,vN,vC,vX; void main(){ vX=vec3(0); vUv=luv; vN=normal; vC=tint; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`
 export const tableF=c=>c+/* glsl */`
@@ -89,7 +92,7 @@ uniform float uTs; uniform sampler2D uWn,uWnN,uWf,uWfN,uFar; uniform sampler2DAr
 float inside(vec2 p,vec4 r,float e){vec2 a=(p-r.xy)/e,b=(r.zw-p)/e;return clamp(min(min(a.x,a.y),min(b.x,b.y)),0.,1.);}
 void main(){ vec2 p=vP.xy,a=(p-uAll.xy)/(uAll.zw-uAll.xy),w=(p-uWood.xy)/(uWood.zw-uWood.xy),l=(p-uNear.xy)/(uNear.zw-uNear.xy); float kw=inside(p,uWood,2.),kl=inside(p,uNear,4.);
   vec3 cf=texture(uWf,a).rgb,cn=texture(uWn,w).rgb,nf=texture(uWfN,a).rgb,nn=texture(uWnN,w).rgb; vec3 col=mix(cf,cn,kw)/1.6,q=mix(nf,nn,kw); vec3 N=vec3(q.xy*2.-1.,0.); N.z=sqrt(max(.05,1.-dot(N.xy,N.xy)));
-  vec3 ff=texture(uFar,a).rgb; vec3 E=ff*ff*uRange; vec3 open=E*.62; if(kl>0.) E=mix(E,lightAt(uTab,l,-1),kl); if(uCut>.5) E=max(E,open);
+  vec3 ff=texture(uFar,a).rgb; vec3 E=ff*ff*uRange; vec3 open=E*.62; if(kl>0.) E=mix(E,lightAt(uTab,l,-1,0.),kl); if(uCut>.5) E=max(E,open);
   vec3 V=normalize(uEye-vP); float save=uBoost; o=vec4(shade(vP,vec3(0,0,1),normalize(N),V,col,q.z,0.,0.,E,uTs),dot(vP-uEye,uFwd)); }`
 export const farF=c=>c.replace('h=seen(S,d,w);','')+/* glsl */`uniform sampler2D uMap; in vec2 vUv; in vec3 vP,vN,vC; out vec4 o; void main(){ traceOn=false; vec3 e=texture(uMap,vUv).rgb; vec3 V=normalize(uEye-vP); o=vec4(shade(vP,normalize(vN),normalize(vN),V,vC,.6,0.,0.,e*e*uRange,1.),dot(vP-uEye,uFwd)); }`
 export const skyV=/* glsl */`out vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*viewMatrix*vec4(cameraPosition+position*900.,1.); gl_Position=p.xyww; }`
@@ -102,6 +105,8 @@ export const quadV=/* glsl */`out vec2 q; void main(){ q=position.xy*.5+.5; gl_P
 // Blender's exact look, carried from two key pictures onto every surface in between.
 // vP is where a spot is now, D0/D1 bring it to where it was in the key picture, M0/M1 find it in that picture
 export const difF=/* glsl */`precision highp float; uniform sampler2D cyc,live,z; in vec2 q; out vec4 o; void main(){ o=vec4(texture(cyc,q).rgb-texture(live,q).rgb,texture(z,q).a); }`
+// a small key picture (laptops): take only the difference to Blender from it, spread by surface: the same depth and the same colour in my own picture. The sharp details are mine
+export const upF=/* glsl */`precision highp float; uniform sampler2D cyc,lo,loz,hi,hiz; uniform vec2 lr; uniform float uZf,uK; in vec2 q; out vec4 o; void main(){ vec3 h=texture(hi,q).rgb; float z=texture(hiz,q).a,tol=.11+.02*max(0.,abs(z-uZf)-6.); vec2 p=q*lr-.5,b=floor(p); vec4 s=vec4(0); for(int y=-1;y<3;y++) for(int x=-1;x<3;x++){ vec2 c=b+vec2(x,y),d=c-p; ivec2 i=ivec2(clamp(c,vec2(0),lr-1.)); vec3 l=texelFetch(lo,i,0).rgb,e=l-h; float dz=(texelFetch(loz,i,0).a-z)/tol; s+=vec4(texelFetch(cyc,i,0).rgb-l,1.)*exp(-dot(d,d)*1.1)*(exp(-min(dz*dz,30.)*.5-dot(e,e)*uK)+1e-5); } o=vec4(clamp(h+s.rgb/s.a,0.,1.),1.); }`
 const FIX=/* glsl */`precision highp float; uniform sampler2D C0,C1,T0,T1; uniform mat4 M0,M1; uniform vec3 E0,E1,F0,F1,D0,D1,G0,G1; uniform float w,uZf; uniform mat4 Mc; uniform vec2 uRes; uniform float X0,X1; uniform sampler2D ZA; FIXIN layout(location=0) out vec4 o; layout(location=1) out vec4 ow; vec3 q0,q1;
 // the key pictures are already smooth: read them as seen through the middle of the pixel and of the lens
 vec2 of; void mid(){ vec4 c=Mc*vec4(vP,1.); of=c.xy/c.w*.5+.5-gl_FragCoord.xy/uRes; }

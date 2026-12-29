@@ -1,13 +1,16 @@
 // Makes the video with Blender's exact look: Blender draws a few key pictures, the engine makes all the others from them.
 // node exact.mjs [project] [seconds, 0 = normal] [out.mp4] [every, seconds between keys] [Blender samples] [mixed pictures]
+// Weak computer: node exact.mjs [project] [seconds] [out.mp4] small      Blender draws the key pictures at half size (a quarter of the pixels), the engine adds the sharp details
 // Stopped halfway? KEEP=1 in front goes on where it was (same project, same seconds). DEVICE=cpu: Blender uses the processor only.
 import fs from 'fs';import {spawn} from 'child_process';import {blender} from './find.mjs'
-const [prj='gps-box',sec,out,every,spp,n]=process.argv.slice(2),o={seconds:+sec||undefined,every:+every||4,move:+(process.env.MOVE||.45)},BL=blender(),dir=`build/${prj}/keys`
+const A=process.argv.slice(2),small=A[3]==='small';if(small)A.splice(3,1,'4',A[4]||'128');if(small)A.splice(5,1);const [prj='gps-box',sec,out,every,spp,n]=A,o={seconds:+sec||undefined,every:+every||4,move:+(process.env.MOVE||.45)},BL=blender(),dir=`build/${prj}/keys`
 process.env.PRJ=prj;const{open}=await import('./tests/lib.mjs')
 const t0=Date.now(),S=()=>((Date.now()-t0)/1000).toFixed(1)+' s';if(!process.env.KEEP)fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
+// going on with a stopped video: only with key pictures of the same size
+const want=small?960:1920,old=fs.readdirSync(dir).find(f=>f.endsWith('.png')&&fs.statSync(`${dir}/${f}`).size>99);if(old){const w=fs.readFileSync(`${dir}/${old}`).readUInt32BE(16);if(w!==want){console.log(`The key pictures of the stopped video were made ${w<want?'with':'without'} "small". Use the same setting with KEEP=1, or start again without KEEP.`);process.exit(1)}}
 const{b,p,err}=await open();const V=await p.evaluate(o=>guide.keys(o.seconds,o.every,o.move),o);fs.writeFileSync(`${dir}/keys.json`,JSON.stringify({views:V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`))}));console.log(V.length,'key pictures for Blender')
 // Blender tells after every picture how far it is
-const r={out:''},need=V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`)).length;if(need){let n=0,buf='';const tk=Date.now(),q=spawn(BL,['-b',`build/${prj}/bake.blend`,'-P','blender/reference.py','--',`projects/${prj}`,`${dir}/keys.json`,dir,String(+spp||256),process.env.DEVICE||'gpu','100']);
+const r={out:''},need=V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`)).length;if(need){let n=0,buf='';const tk=Date.now(),q=spawn(BL,['-b',`build/${prj}/bake.blend`,'-P','blender/reference.py','--',`projects/${prj}`,`${dir}/keys.json`,dir,String(+spp||256),process.env.DEVICE||'gpu',small?'50':'100']);
  q.stdout.on('data',d=>{r.out=(r.out+d).slice(-3000);buf+=d;const l=buf.split('\n');buf=l.pop();for(const x of l)if(x.startsWith('REF ')){n++;if(n%10===0||n===need)console.log(`Blender: ${n} of ${need} pictures, about ${Math.round((Date.now()-tk)/n*(need-n)/6e4)} minutes left`)}});q.stderr.on('data',d=>r.out=(r.out+d).slice(-3000));await new Promise(o=>q.on('close',o))}
 const miss=V.filter(v=>!fs.existsSync(`${dir}/${v.name}.png`));if(miss.length){console.log(r.out.slice(-1500));console.log('Stopped with',miss.length,'pictures missing. Run it again with KEEP=1 in front to go on.');process.exit(1)}const tb=(Date.now()-t0)/1000;console.log('Blender done',S())
 if(out!=='none'){await p.exposeFunction('keyPng',k=>fs.readFileSync(`${dir}/${k}.png`).toString('base64'));const dl=p.waitForEvent('download',{timeout:0});dl.catch(()=>{});await p.exposeFunction('prog',(k,s)=>process.stdout.write(`\r${(k*100).toFixed(0)}%  `))
