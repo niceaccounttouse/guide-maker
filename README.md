@@ -47,7 +47,8 @@ Measured on this PC with Blender on the processor only, like a computer without 
 - On the strong PC with its graphics card, `small` made the 23 s video in 8 minutes.
 - "Light" was compared with very clean pictures on the desk box: about as close as Blender at 96 samples, a little worse while a part moves.
 - Without Blender, "Make video" in the guide is much faster. The look is close, but less exact.
-- In this test the engine's own part still ran on a strong graphics card. On a real laptop (Dell Latitude 5400, i5-8365U, Intel UHD 620) the same 23 s video would take about 122 hours with Blender alone, 51 hours normal, 29 hours light and about 7 to 8 hours small (estimates, small worked out from the test above). A quick video without Blender took 16 minutes there (measured). Drawing without any graphics card was tried too: it works, but very slowly.
+- In this test the engine's own part still ran on a strong graphics card. On a real laptop (Dell Latitude 5400, i5-8365U, Intel UHD 620) the same 23 s video would take about 122 hours with Blender alone, 51 hours normal and 29 hours light (estimates). **Small was really run there, on the processor only: 6 hours 34 minutes**, plus 15 minutes for one picture drawn before a restart. So that is one night, and about 18 times faster than Blender alone. Its speed test had said 6.7 hours. The finished video was checked by eye, not compared with Blender. A quick video without Blender took 16 minutes there (measured). Drawing without any graphics card was tried too: it works, but very slowly.
+- Much slower than the speed test said? Restart the laptop and run the test again. Once its processor was stuck at a third of its speed, and a restart fixed it.
 - Plug in the charger and turn off sleep. Stopped halfway? Put `KEEP=1` in front of the same command.
 
 ## Make it again
